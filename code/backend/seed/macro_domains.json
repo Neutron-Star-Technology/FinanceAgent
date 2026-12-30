@@ -1,0 +1,72 @@
+[
+  {
+    "macro_domain_id": "M01",
+    "name": "经济增长",
+    "display_order": 1,
+    "description": "GDP、工业产出、PMI 等经济周期指标",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M02",
+    "name": "通胀",
+    "display_order": 2,
+    "description": "CPI、PPI、通胀预期等价格压力指标",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M03",
+    "name": "就业",
+    "display_order": 3,
+    "description": "非农、失业率、工资、初请失业金等劳动力市场指标",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M04",
+    "name": "货币政策",
+    "display_order": 4,
+    "description": "政策利率、国债收益率曲线与政策预期",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M05",
+    "name": "流动性",
+    "display_order": 5,
+    "description": "货币供应、央行资产负债表、回购与短端融资利率",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M06",
+    "name": "信用风险",
+    "display_order": 6,
+    "description": "高收益债利差、投资级利差、CDS、违约率",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M07",
+    "name": "市场风险",
+    "display_order": 7,
+    "description": "VIX、VSTOXX、MOVE、偏度等风险定价指标",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M08",
+    "name": "全球贸易",
+    "display_order": 8,
+    "description": "进出口、贸易余额、航运与运价",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M09",
+    "name": "房地产与金融条件",
+    "display_order": 9,
+    "description": "房价、开工、按揭利率、金融条件指数",
+    "enabled": 1
+  },
+  {
+    "macro_domain_id": "M10",
+    "name": "经济预期",
+    "display_order": 10,
+    "description": "经济意外指数、企业/消费者信心、预测修正",
+    "enabled": 1
+  }
+]

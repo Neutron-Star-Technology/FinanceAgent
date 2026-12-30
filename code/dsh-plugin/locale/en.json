@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Global Market Radar",
+    "description": "Reads the local Global Market Radar compressed snapshot, liquidity radar, and rule conclusion. Tools call only http://127.0.0.1:8000 and return GMR's already compressed JSON. Liquidity is a proxy, not true capital inflow; industry data cannot support a global industry-trend call; output is observation only and not buy or sell advice; missing values stay missing and are not zero. Start a GMR backend that serves /api/snapshot, /api/liquidity/radar, and /api/overview/conclusion before use."
+  }
+}

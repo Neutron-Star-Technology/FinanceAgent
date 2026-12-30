@@ -1,0 +1,1574 @@
+{
+  "generated_at": "2026-12-21",
+  "scope": {
+    "themes_l1": 31,
+    "sub_themes": 134,
+    "products_total_active": 158,
+    "core_products": 153,
+    "extended_products": 5
+  },
+  "thresholds": {
+    "cn_weight_high": 0.6,
+    "cn_weight_severe": 0.7,
+    "us_weight_high": 0.6,
+    "single_region_dominant": 0.8,
+    "source_concentration": 0.8,
+    "stale_days": 14,
+    "global_cn_similar_pp": 0.5,
+    "min_valid_products": 2,
+    "valid_min_bars": 20,
+    "history_ready_3m_bars": 64,
+    "coverage_grade": {
+      "A_valid_products": 3,
+      "A_completeness": 0.95,
+      "B_valid_products": 2,
+      "B_completeness": 0.9,
+      "C_completeness": 0.7
+    }
+  },
+  "region_labels": {
+    "CN": "中国",
+    "US": "美国",
+    "EU": "欧洲",
+    "JP": "日本",
+    "KR": "韩国",
+    "TW": "中国台湾",
+    "IN": "印度",
+    "HK": "中国香港",
+    "CA": "加拿大",
+    "AU": "澳大利亚",
+    "GLOBAL": "全球/跨国",
+    "OTHER": "其他"
+  },
+  "listing_region_counts_core": {
+    "US": 41,
+    "GLOBAL": 5,
+    "CN": 105,
+    "HK": 2
+  },
+  "exposure_region_counts_core": {
+    "GLOBAL": 32,
+    "CN": 105,
+    "US": 14,
+    "HK": 2
+  },
+  "coverage_grade_distribution_doc_rule": {
+    "A": 30,
+    "C": 1
+  },
+  "coverage_grade_distribution_proposed": {
+    "C": 10,
+    "B": 18,
+    "A": 3
+  },
+  "primary_source_distribution": {
+    "eastmoney": 5,
+    "sina_fx": 4,
+    "eastmoney_dc": 3,
+    "sina_us": 26,
+    "sina_inner": 28,
+    "sina_hf": 10,
+    "sina_cn": 76,
+    "sina_crypto": 1
+  },
+  "data_quality": {
+    "products_without_data": 0,
+    "products_history_lt_20": 1,
+    "products_history_lt_64": 1,
+    "missing_weight_core": [],
+    "missing_currency_core": 0,
+    "listing_region_unassigned_core": [],
+    "listing_vs_exposure_mismatch_count": 27,
+    "listing_vs_exposure_mismatch": [
+      {
+        "product_id": "dxy",
+        "name": "美元指数",
+        "theme_id": "T01",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "外汇/美元指数：全球市场（非单一国家产业）"
+      },
+      {
+        "product_id": "gc_comex",
+        "name": "COMEX黄金",
+        "theme_id": "T03",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "gld",
+        "name": "黄金ETF-SPDR",
+        "theme_id": "T03",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "platinum_etf",
+        "name": "铂金ETF-ETFS",
+        "theme_id": "T03",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "si_comex",
+        "name": "COMEX白银",
+        "theme_id": "T03",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "brent",
+        "name": "布伦特原油",
+        "theme_id": "T04",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "ng",
+        "name": "NYMEX天然气",
+        "theme_id": "T04",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "wti",
+        "name": "WTI原油",
+        "theme_id": "T04",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "cbot_c",
+        "name": "CBOT玉米",
+        "theme_id": "T08",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "cbot_s",
+        "name": "CBOT大豆",
+        "theme_id": "T08",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "cbot_w",
+        "name": "CBOT小麦",
+        "theme_id": "T08",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "cocoa",
+        "name": "可可期货",
+        "theme_id": "T09",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "coffee",
+        "name": "美国咖啡期货",
+        "theme_id": "T09",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "cattle",
+        "name": "CME活牛",
+        "theme_id": "T10",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "商品期货（全球定价商品；交易所位于美国）"
+      },
+      {
+        "product_id": "hydr",
+        "name": "Global X氢能ETF",
+        "theme_id": "T11",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "aiq",
+        "name": "Global X人工智能与科技ETF",
+        "theme_id": "T14",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "dtcr",
+        "name": "Global X数据中心与数字基础设施ETF",
+        "theme_id": "T14",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "botz",
+        "name": "Global X机器人与人工智能ETF",
+        "theme_id": "T15",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "robo",
+        "name": "ROBO Global机器人与自动化ETF",
+        "theme_id": "T15",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "arkx",
+        "name": "ARK太空探索与创新ETF",
+        "theme_id": "T16",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "ufo",
+        "name": "Procure太空ETF",
+        "theme_id": "T16",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "driv",
+        "name": "Global X自动驾驶与电动车ETF",
+        "theme_id": "T19",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "icln",
+        "name": "iShares全球清洁能源ETF",
+        "theme_id": "T29",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "美国上市全球行业ETF（底层跨区域，非美国单一暴露）"
+      },
+      {
+        "product_id": "bito",
+        "name": "ProShares比特币期货ETF",
+        "theme_id": "T31",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "加密资产：全球24h资产（美股ETF/信托仅上市地在美国）"
+      },
+      {
+        "product_id": "coin",
+        "name": "Coinbase",
+        "theme_id": "T31",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "加密资产：全球24h资产（美股ETF/信托仅上市地在美国）"
+      },
+      {
+        "product_id": "eth",
+        "name": "以太坊ETF-iShares",
+        "theme_id": "T31",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "加密资产：全球24h资产（美股ETF/信托仅上市地在美国）"
+      },
+      {
+        "product_id": "ibit",
+        "name": "iShares比特币信托ETF",
+        "theme_id": "T31",
+        "listing_region": "US",
+        "exposure_region": "GLOBAL",
+        "basis": "加密资产：全球24h资产（美股ETF/信托仅上市地在美国）"
+      }
+    ],
+    "weight_sum_issues": [],
+    "market_latest_date": "2026-12-21"
+  },
+  "anomalies": {
+    "single_region_dominant": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇",
+        "region": "GLOBAL",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属",
+        "region": "GLOBAL",
+        "share": 0.8421
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖",
+        "region": "CN",
+        "share": 0.8333
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源",
+        "region": "CN",
+        "share": 0.8125
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工",
+        "region": "CN",
+        "share": 0.8421
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技",
+        "region": "CN",
+        "share": 0.8421
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费",
+        "region": "CN",
+        "share": 0.8421
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工",
+        "region": "CN",
+        "share": 0.8125
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融",
+        "region": "CN",
+        "share": 0.8333
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业",
+        "region": "CN",
+        "share": 0.8235
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源",
+        "region": "CN",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融",
+        "region": "GLOBAL",
+        "share": 1.0
+      }
+    ],
+    "missing_us": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "missing_eu": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T16",
+        "theme_name": "航空航天"
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T19",
+        "theme_name": "汽车与智能驾驶"
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技"
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐"
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融"
+      },
+      {
+        "theme_id": "T25",
+        "theme_name": "房地产"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "missing_jp": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T16",
+        "theme_name": "航空航天"
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T19",
+        "theme_name": "汽车与智能驾驶"
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技"
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐"
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融"
+      },
+      {
+        "theme_id": "T25",
+        "theme_name": "房地产"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "missing_kr": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T16",
+        "theme_name": "航空航天"
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T19",
+        "theme_name": "汽车与智能驾驶"
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技"
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐"
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融"
+      },
+      {
+        "theme_id": "T25",
+        "theme_name": "房地产"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "missing_tw": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T16",
+        "theme_name": "航空航天"
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T19",
+        "theme_name": "汽车与智能驾驶"
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技"
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐"
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融"
+      },
+      {
+        "theme_id": "T25",
+        "theme_name": "房地产"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "missing_in": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T16",
+        "theme_name": "航空航天"
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T19",
+        "theme_name": "汽车与智能驾驶"
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技"
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐"
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融"
+      },
+      {
+        "theme_id": "T25",
+        "theme_name": "房地产"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "missing_jp_kr": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇"
+      },
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券"
+      },
+      {
+        "theme_id": "T03",
+        "theme_name": "贵金属"
+      },
+      {
+        "theme_id": "T04",
+        "theme_name": "能源"
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T08",
+        "theme_name": "农产品与粮食"
+      },
+      {
+        "theme_id": "T09",
+        "theme_name": "软商品"
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖"
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体"
+      },
+      {
+        "theme_id": "T14",
+        "theme_name": "人工智能"
+      },
+      {
+        "theme_id": "T15",
+        "theme_name": "机器人与自动化"
+      },
+      {
+        "theme_id": "T16",
+        "theme_name": "航空航天"
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T19",
+        "theme_name": "汽车与智能驾驶"
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技"
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费"
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工"
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐"
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融"
+      },
+      {
+        "theme_id": "T25",
+        "theme_name": "房地产"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业"
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融"
+      }
+    ],
+    "source_concentrated": [
+      {
+        "theme_id": "T01",
+        "theme_name": "货币与外汇",
+        "source_id": "sina_fx",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工",
+        "source_id": "sina_inner",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属",
+        "source_id": "sina_inner",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属",
+        "source_id": "sina_inner",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信",
+        "source_id": "sina_cn",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建",
+        "source_id": "sina_cn",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业",
+        "source_id": "sina_cn",
+        "share": 0.8
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源",
+        "source_id": "sina_cn",
+        "share": 1.0
+      },
+      {
+        "theme_id": "T31",
+        "theme_name": "加密资产与数字金融",
+        "source_id": "sina_us",
+        "share": 0.8
+      }
+    ],
+    "us_weight_over_60": [
+      {
+        "theme_id": "T02",
+        "theme_name": "利率与债券",
+        "us_weight_share": 0.7895
+      }
+    ],
+    "themes_only_cn": [
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      }
+    ],
+    "cn_weight_over_70": [
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T10",
+        "theme_name": "畜牧与养殖",
+        "cn_weight_share": 0.8333
+      },
+      {
+        "theme_id": "T11",
+        "theme_name": "新能源",
+        "cn_weight_share": 0.8125
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T13",
+        "theme_name": "芯片与半导体",
+        "cn_weight_share": 0.7778
+      },
+      {
+        "theme_id": "T17",
+        "theme_name": "国防军工",
+        "cn_weight_share": 0.8421
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T20",
+        "theme_name": "医药与生物科技",
+        "cn_weight_share": 0.8421
+      },
+      {
+        "theme_id": "T21",
+        "theme_name": "消费",
+        "cn_weight_share": 0.8421
+      },
+      {
+        "theme_id": "T22",
+        "theme_name": "纺织服装与轻工",
+        "cn_weight_share": 0.8125
+      },
+      {
+        "theme_id": "T23",
+        "theme_name": "传媒与文化娱乐",
+        "cn_weight_share": 0.7778
+      },
+      {
+        "theme_id": "T24",
+        "theme_name": "金融",
+        "cn_weight_share": 0.8333
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流",
+        "cn_weight_share": 1.0
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业",
+        "cn_weight_share": 0.8235
+      },
+      {
+        "theme_id": "T29",
+        "theme_name": "环保与碳市场",
+        "cn_weight_share": 0.7857
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源",
+        "cn_weight_share": 1.0
+      }
+    ],
+    "global_cn_identical": [
+      {
+        "theme_id": "T05",
+        "theme_name": "能源化工"
+      },
+      {
+        "theme_id": "T06",
+        "theme_name": "工业金属"
+      },
+      {
+        "theme_id": "T07",
+        "theme_name": "黑色金属"
+      },
+      {
+        "theme_id": "T12",
+        "theme_name": "新能源材料"
+      },
+      {
+        "theme_id": "T18",
+        "theme_name": "信息技术与通信"
+      },
+      {
+        "theme_id": "T26",
+        "theme_name": "建筑与基建"
+      },
+      {
+        "theme_id": "T27",
+        "theme_name": "交通运输与物流"
+      },
+      {
+        "theme_id": "T30",
+        "theme_name": "稀有金属与战略资源"
+      }
+    ],
+    "global_cn_similar": [
+      {
+        "theme_id": "T24",
+        "theme_name": "金融",
+        "avg_abs_diff_pp": 0.1726
+      },
+      {
+        "theme_id": "T28",
+        "theme_name": "公用事业",
+        "avg_abs_diff_pp": 0.2506
+      }
+    ]
+  },
+  "anomaly_counts": {
+    "single_region_dominant": 19,
+    "missing_us": 20,
+    "missing_eu": 31,
+    "missing_jp": 31,
+    "missing_kr": 31,
+    "missing_tw": 31,
+    "missing_in": 31,
+    "missing_jp_kr": 31,
+    "source_concentrated": 18,
+    "us_weight_over_60": 1,
+    "themes_only_cn": 8,
+    "cn_weight_over_70": 19,
+    "global_cn_identical": 8,
+    "global_cn_similar": 2
+  },
+  "candidates_preview": {
+    "theme_id": "T13",
+    "count": 20,
+    "note": "全部为待核验候选，未写入数据库/未进入计算；半导体试点详见 overseas_supplement_candidates.csv"
+  }
+}

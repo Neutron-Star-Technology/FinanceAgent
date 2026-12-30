@@ -1,0 +1,9 @@
+﻿source_id,primary_products,themes_covered,primary_products_by_region,market_data_products,market_data_rows,first_date,last_date
+sina_cn,76,22,CN=76,76,31666,2025-03-07,2026-12-18
+sina_inner,28,10,CN=29,29,12209,2025-03-28,2026-12-18
+sina_us,26,17,GLOBAL=15; US=13,28,11788,2025-04-17,2026-12-18
+sina_hf,10,5,GLOBAL=10,10,4210,2025-04-15,2026-12-21
+eastmoney,5,5,GLOBAL=2; HK=2; US=1; CN=1,6,2526,2025-03-31,2026-12-21
+sina_fx,4,1,GLOBAL=5,5,2105,2025-05-09,2026-12-18
+eastmoney_dc,3,1,US=2; CN=1,3,1137,2025-06-13,2026-12-18
+sina_crypto,1,1,GLOBAL=1,1,2,2026-12-18,2026-12-21

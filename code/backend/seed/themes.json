@@ -1,0 +1,1487 @@
+[
+  {
+    "theme_id": "T01",
+    "theme_name": "货币与外汇",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "全球主要货币汇率与美元强弱",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T01-S1",
+    "theme_name": "美元",
+    "parent_theme_id": "T01",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T01-S2",
+    "theme_name": "欧元",
+    "parent_theme_id": "T01",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T01-S3",
+    "theme_name": "日元",
+    "parent_theme_id": "T01",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T01-S4",
+    "theme_name": "人民币",
+    "parent_theme_id": "T01",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T01-S5",
+    "theme_name": "英镑",
+    "parent_theme_id": "T01",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T01-S6",
+    "theme_name": "瑞郎",
+    "parent_theme_id": "T01",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 6,
+    "enabled": true
+  },
+  {
+    "theme_id": "T02",
+    "theme_name": "利率与债券",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "主要经济体国债收益率与债券资产",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T02-S1",
+    "theme_name": "美国国债",
+    "parent_theme_id": "T02",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T02-S2",
+    "theme_name": "中国国债",
+    "parent_theme_id": "T02",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T02-S3",
+    "theme_name": "欧洲国债",
+    "parent_theme_id": "T02",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T02-S4",
+    "theme_name": "信用债",
+    "parent_theme_id": "T02",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T03",
+    "theme_name": "贵金属",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "黄金、白银、铂金、钯金",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T03-S1",
+    "theme_name": "黄金",
+    "parent_theme_id": "T03",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T03-S2",
+    "theme_name": "白银",
+    "parent_theme_id": "T03",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T03-S3",
+    "theme_name": "铂金",
+    "parent_theme_id": "T03",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T03-S4",
+    "theme_name": "钯金",
+    "parent_theme_id": "T03",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T04",
+    "theme_name": "能源",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "原油、天然气、煤炭、燃料油",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T04-S1",
+    "theme_name": "原油",
+    "parent_theme_id": "T04",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T04-S2",
+    "theme_name": "天然气",
+    "parent_theme_id": "T04",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T04-S3",
+    "theme_name": "煤炭",
+    "parent_theme_id": "T04",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T04-S4",
+    "theme_name": "燃料油",
+    "parent_theme_id": "T04",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T05",
+    "theme_name": "能源化工",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "PTA、甲醇、乙二醇、聚乙烯、沥青",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T05-S1",
+    "theme_name": "PTA",
+    "parent_theme_id": "T05",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T05-S2",
+    "theme_name": "甲醇",
+    "parent_theme_id": "T05",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T05-S3",
+    "theme_name": "乙二醇",
+    "parent_theme_id": "T05",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T05-S4",
+    "theme_name": "聚乙烯",
+    "parent_theme_id": "T05",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T05-S5",
+    "theme_name": "沥青",
+    "parent_theme_id": "T05",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06",
+    "theme_name": "工业金属",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "铜、铝、镍、锌、铅、锡",
+    "display_order": 6,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06-S1",
+    "theme_name": "铜",
+    "parent_theme_id": "T06",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06-S2",
+    "theme_name": "铝",
+    "parent_theme_id": "T06",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06-S3",
+    "theme_name": "镍",
+    "parent_theme_id": "T06",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06-S4",
+    "theme_name": "锌",
+    "parent_theme_id": "T06",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06-S5",
+    "theme_name": "铅",
+    "parent_theme_id": "T06",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T06-S6",
+    "theme_name": "锡",
+    "parent_theme_id": "T06",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 6,
+    "enabled": true
+  },
+  {
+    "theme_id": "T07",
+    "theme_name": "黑色金属",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "铁矿石、螺纹钢、热卷、焦煤、焦炭",
+    "display_order": 7,
+    "enabled": true
+  },
+  {
+    "theme_id": "T07-S1",
+    "theme_name": "铁矿石",
+    "parent_theme_id": "T07",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T07-S2",
+    "theme_name": "螺纹钢",
+    "parent_theme_id": "T07",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T07-S3",
+    "theme_name": "热卷",
+    "parent_theme_id": "T07",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T07-S4",
+    "theme_name": "焦煤",
+    "parent_theme_id": "T07",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T07-S5",
+    "theme_name": "焦炭",
+    "parent_theme_id": "T07",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T08",
+    "theme_name": "农产品与粮食",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "大豆、玉米、小麦、水稻、大米",
+    "display_order": 8,
+    "enabled": true
+  },
+  {
+    "theme_id": "T08-S1",
+    "theme_name": "大豆",
+    "parent_theme_id": "T08",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T08-S2",
+    "theme_name": "玉米",
+    "parent_theme_id": "T08",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T08-S3",
+    "theme_name": "小麦",
+    "parent_theme_id": "T08",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T08-S4",
+    "theme_name": "水稻",
+    "parent_theme_id": "T08",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T08-S5",
+    "theme_name": "大米",
+    "parent_theme_id": "T08",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T09",
+    "theme_name": "软商品",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "棉花、白糖、咖啡、可可、橡胶",
+    "display_order": 9,
+    "enabled": true
+  },
+  {
+    "theme_id": "T09-S1",
+    "theme_name": "棉花",
+    "parent_theme_id": "T09",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T09-S2",
+    "theme_name": "白糖",
+    "parent_theme_id": "T09",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T09-S3",
+    "theme_name": "咖啡",
+    "parent_theme_id": "T09",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T09-S4",
+    "theme_name": "可可",
+    "parent_theme_id": "T09",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T09-S5",
+    "theme_name": "橡胶",
+    "parent_theme_id": "T09",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T10",
+    "theme_name": "畜牧与养殖",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "生猪、活牛、活猪、鸡蛋、禽类",
+    "display_order": 10,
+    "enabled": true
+  },
+  {
+    "theme_id": "T10-S1",
+    "theme_name": "生猪",
+    "parent_theme_id": "T10",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T10-S2",
+    "theme_name": "活牛",
+    "parent_theme_id": "T10",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T10-S3",
+    "theme_name": "活猪",
+    "parent_theme_id": "T10",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T10-S4",
+    "theme_name": "鸡蛋",
+    "parent_theme_id": "T10",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T10-S5",
+    "theme_name": "禽类",
+    "parent_theme_id": "T10",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T11",
+    "theme_name": "新能源",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "光伏、风电、储能、氢能",
+    "display_order": 11,
+    "enabled": true
+  },
+  {
+    "theme_id": "T11-S1",
+    "theme_name": "光伏",
+    "parent_theme_id": "T11",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T11-S2",
+    "theme_name": "风电",
+    "parent_theme_id": "T11",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T11-S3",
+    "theme_name": "储能",
+    "parent_theme_id": "T11",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T11-S4",
+    "theme_name": "氢能",
+    "parent_theme_id": "T11",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T12",
+    "theme_name": "新能源材料",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "碳酸锂、工业硅、多晶硅、钴",
+    "display_order": 12,
+    "enabled": true
+  },
+  {
+    "theme_id": "T12-S1",
+    "theme_name": "碳酸锂",
+    "parent_theme_id": "T12",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T12-S2",
+    "theme_name": "工业硅",
+    "parent_theme_id": "T12",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T12-S3",
+    "theme_name": "多晶硅",
+    "parent_theme_id": "T12",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T12-S4",
+    "theme_name": "钴",
+    "parent_theme_id": "T12",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T13",
+    "theme_name": "芯片与半导体",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "芯片设计、晶圆制造、封装测试、半导体设备",
+    "display_order": 13,
+    "enabled": true
+  },
+  {
+    "theme_id": "T13-S1",
+    "theme_name": "芯片设计",
+    "parent_theme_id": "T13",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T13-S2",
+    "theme_name": "晶圆制造",
+    "parent_theme_id": "T13",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T13-S3",
+    "theme_name": "封装测试",
+    "parent_theme_id": "T13",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T13-S4",
+    "theme_name": "半导体设备",
+    "parent_theme_id": "T13",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T14",
+    "theme_name": "人工智能",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "AI 算力、大模型、AI 应用、数据中心",
+    "display_order": 14,
+    "enabled": true
+  },
+  {
+    "theme_id": "T14-S1",
+    "theme_name": "AI 算力",
+    "parent_theme_id": "T14",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T14-S2",
+    "theme_name": "大模型",
+    "parent_theme_id": "T14",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T14-S3",
+    "theme_name": "AI 应用",
+    "parent_theme_id": "T14",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T14-S4",
+    "theme_name": "数据中心",
+    "parent_theme_id": "T14",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T15",
+    "theme_name": "机器人与自动化",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "人形机器人、工业机器人、自动化设备",
+    "display_order": 15,
+    "enabled": true
+  },
+  {
+    "theme_id": "T15-S1",
+    "theme_name": "人形机器人",
+    "parent_theme_id": "T15",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T15-S2",
+    "theme_name": "工业机器人",
+    "parent_theme_id": "T15",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T15-S3",
+    "theme_name": "自动化设备",
+    "parent_theme_id": "T15",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T16",
+    "theme_name": "航空航天",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "商业航天、卫星、航空制造、航天装备",
+    "display_order": 16,
+    "enabled": true
+  },
+  {
+    "theme_id": "T16-S1",
+    "theme_name": "商业航天",
+    "parent_theme_id": "T16",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T16-S2",
+    "theme_name": "卫星",
+    "parent_theme_id": "T16",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T16-S3",
+    "theme_name": "航空制造",
+    "parent_theme_id": "T16",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T16-S4",
+    "theme_name": "航天装备",
+    "parent_theme_id": "T16",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T17",
+    "theme_name": "国防军工",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "航空、船舶、兵器、军工电子",
+    "display_order": 17,
+    "enabled": true
+  },
+  {
+    "theme_id": "T17-S1",
+    "theme_name": "航空",
+    "parent_theme_id": "T17",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T17-S2",
+    "theme_name": "船舶",
+    "parent_theme_id": "T17",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T17-S3",
+    "theme_name": "兵器",
+    "parent_theme_id": "T17",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T17-S4",
+    "theme_name": "军工电子",
+    "parent_theme_id": "T17",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T18",
+    "theme_name": "信息技术与通信",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "软件、云计算、通信、互联网、数据基础设施",
+    "display_order": 18,
+    "enabled": true
+  },
+  {
+    "theme_id": "T18-S1",
+    "theme_name": "软件",
+    "parent_theme_id": "T18",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T18-S2",
+    "theme_name": "云计算",
+    "parent_theme_id": "T18",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T18-S3",
+    "theme_name": "通信",
+    "parent_theme_id": "T18",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T18-S4",
+    "theme_name": "互联网",
+    "parent_theme_id": "T18",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T18-S5",
+    "theme_name": "数据基础设施",
+    "parent_theme_id": "T18",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T19",
+    "theme_name": "汽车与智能驾驶",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "新能源汽车、智能驾驶、汽车零部件",
+    "display_order": 19,
+    "enabled": true
+  },
+  {
+    "theme_id": "T19-S1",
+    "theme_name": "新能源汽车",
+    "parent_theme_id": "T19",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T19-S2",
+    "theme_name": "智能驾驶",
+    "parent_theme_id": "T19",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T19-S3",
+    "theme_name": "汽车零部件",
+    "parent_theme_id": "T19",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T20",
+    "theme_name": "医药与生物科技",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "创新药、生物制药、医疗器械、医疗服务",
+    "display_order": 20,
+    "enabled": true
+  },
+  {
+    "theme_id": "T20-S1",
+    "theme_name": "创新药",
+    "parent_theme_id": "T20",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T20-S2",
+    "theme_name": "生物制药",
+    "parent_theme_id": "T20",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T20-S3",
+    "theme_name": "医疗器械",
+    "parent_theme_id": "T20",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T20-S4",
+    "theme_name": "医疗服务",
+    "parent_theme_id": "T20",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T21",
+    "theme_name": "消费",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "食品饮料、家电、日用消费、消费服务",
+    "display_order": 21,
+    "enabled": true
+  },
+  {
+    "theme_id": "T21-S1",
+    "theme_name": "食品饮料",
+    "parent_theme_id": "T21",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T21-S2",
+    "theme_name": "家电",
+    "parent_theme_id": "T21",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T21-S3",
+    "theme_name": "日用消费",
+    "parent_theme_id": "T21",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T21-S4",
+    "theme_name": "消费服务",
+    "parent_theme_id": "T21",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T22",
+    "theme_name": "纺织服装与轻工",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "纺织、服装、造纸、家具、包装",
+    "display_order": 22,
+    "enabled": true
+  },
+  {
+    "theme_id": "T22-S1",
+    "theme_name": "纺织",
+    "parent_theme_id": "T22",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T22-S2",
+    "theme_name": "服装",
+    "parent_theme_id": "T22",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T22-S3",
+    "theme_name": "造纸",
+    "parent_theme_id": "T22",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T22-S4",
+    "theme_name": "家具",
+    "parent_theme_id": "T22",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T22-S5",
+    "theme_name": "包装",
+    "parent_theme_id": "T22",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T23",
+    "theme_name": "传媒与文化娱乐",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "游戏、影视、出版、广告、数字内容",
+    "display_order": 23,
+    "enabled": true
+  },
+  {
+    "theme_id": "T23-S1",
+    "theme_name": "游戏",
+    "parent_theme_id": "T23",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T23-S2",
+    "theme_name": "影视",
+    "parent_theme_id": "T23",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T23-S3",
+    "theme_name": "出版",
+    "parent_theme_id": "T23",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T23-S4",
+    "theme_name": "广告",
+    "parent_theme_id": "T23",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T23-S5",
+    "theme_name": "数字内容",
+    "parent_theme_id": "T23",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T24",
+    "theme_name": "金融",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "银行、证券、保险、资产管理",
+    "display_order": 24,
+    "enabled": true
+  },
+  {
+    "theme_id": "T24-S1",
+    "theme_name": "银行",
+    "parent_theme_id": "T24",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T24-S2",
+    "theme_name": "证券",
+    "parent_theme_id": "T24",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T24-S3",
+    "theme_name": "保险",
+    "parent_theme_id": "T24",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T24-S4",
+    "theme_name": "资产管理",
+    "parent_theme_id": "T24",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T25",
+    "theme_name": "房地产",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "房地产开发、物业、房地产投资信托",
+    "display_order": 25,
+    "enabled": true
+  },
+  {
+    "theme_id": "T25-S1",
+    "theme_name": "房地产开发",
+    "parent_theme_id": "T25",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T25-S2",
+    "theme_name": "物业",
+    "parent_theme_id": "T25",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T25-S3",
+    "theme_name": "房地产投资信托",
+    "parent_theme_id": "T25",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T26",
+    "theme_name": "建筑与基建",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "水泥、玻璃、建筑、基建、工程机械",
+    "display_order": 26,
+    "enabled": true
+  },
+  {
+    "theme_id": "T26-S1",
+    "theme_name": "水泥",
+    "parent_theme_id": "T26",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T26-S2",
+    "theme_name": "玻璃",
+    "parent_theme_id": "T26",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T26-S3",
+    "theme_name": "建筑",
+    "parent_theme_id": "T26",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T26-S4",
+    "theme_name": "基建",
+    "parent_theme_id": "T26",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T26-S5",
+    "theme_name": "工程机械",
+    "parent_theme_id": "T26",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T27",
+    "theme_name": "交通运输与物流",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "航运、航空、铁路、公路、物流",
+    "display_order": 27,
+    "enabled": true
+  },
+  {
+    "theme_id": "T27-S1",
+    "theme_name": "航运",
+    "parent_theme_id": "T27",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T27-S2",
+    "theme_name": "航空",
+    "parent_theme_id": "T27",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T27-S3",
+    "theme_name": "铁路",
+    "parent_theme_id": "T27",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T27-S4",
+    "theme_name": "公路",
+    "parent_theme_id": "T27",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T27-S5",
+    "theme_name": "物流",
+    "parent_theme_id": "T27",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T28",
+    "theme_name": "公用事业",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "电力、燃气、水务",
+    "display_order": 28,
+    "enabled": true
+  },
+  {
+    "theme_id": "T28-S1",
+    "theme_name": "电力",
+    "parent_theme_id": "T28",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T28-S2",
+    "theme_name": "燃气",
+    "parent_theme_id": "T28",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T28-S3",
+    "theme_name": "水务",
+    "parent_theme_id": "T28",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T29",
+    "theme_name": "环保与碳市场",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "碳排放、环保、循环经济、碳交易",
+    "display_order": 29,
+    "enabled": true
+  },
+  {
+    "theme_id": "T29-S1",
+    "theme_name": "碳排放",
+    "parent_theme_id": "T29",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T29-S2",
+    "theme_name": "环保",
+    "parent_theme_id": "T29",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T29-S3",
+    "theme_name": "循环经济",
+    "parent_theme_id": "T29",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T29-S4",
+    "theme_name": "碳交易",
+    "parent_theme_id": "T29",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T30",
+    "theme_name": "稀有金属与战略资源",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "稀土、钨、钼、锑、钴",
+    "display_order": 30,
+    "enabled": true
+  },
+  {
+    "theme_id": "T30-S1",
+    "theme_name": "稀土",
+    "parent_theme_id": "T30",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T30-S2",
+    "theme_name": "钨",
+    "parent_theme_id": "T30",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T30-S3",
+    "theme_name": "钼",
+    "parent_theme_id": "T30",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  },
+  {
+    "theme_id": "T30-S4",
+    "theme_name": "锑",
+    "parent_theme_id": "T30",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 4,
+    "enabled": true
+  },
+  {
+    "theme_id": "T30-S5",
+    "theme_name": "钴",
+    "parent_theme_id": "T30",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 5,
+    "enabled": true
+  },
+  {
+    "theme_id": "T31",
+    "theme_name": "加密资产与数字金融",
+    "parent_theme_id": null,
+    "theme_level": 1,
+    "description": "BTC、ETH、其他主要数字资产",
+    "display_order": 31,
+    "enabled": true
+  },
+  {
+    "theme_id": "T31-S1",
+    "theme_name": "BTC",
+    "parent_theme_id": "T31",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 1,
+    "enabled": true
+  },
+  {
+    "theme_id": "T31-S2",
+    "theme_name": "ETH",
+    "parent_theme_id": "T31",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 2,
+    "enabled": true
+  },
+  {
+    "theme_id": "T31-S3",
+    "theme_name": "其他主要数字资产",
+    "parent_theme_id": "T31",
+    "theme_level": 2,
+    "description": "",
+    "display_order": 3,
+    "enabled": true
+  }
+]

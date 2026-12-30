@@ -1,0 +1,16 @@
+# dsh-gmr：向当前 profile 注入 GMR 本地只读工具 + 本机结论桥接。
+# 安装请使用 Plugins > Add plugin，或 plugin_manager.install_bundle / dsh plugin add。
+- insert:
+    - id: dsh-gmr
+      name: dsh-gmr
+      config:
+        baseUrl: http://127.0.0.1:8000
+        timeoutMs: 20000
+        bridgeEnabled: true
+        port: 11232
+        provider: deepseek-account
+        model: deepseek-flash
+        turnTimeoutMs: 120000
+        workspaceName: Global Market Radar
+        # 可选：填写你本机仓库/工作目录的绝对路径；留空则使用 DSH 进程当前目录
+        cwd: ""

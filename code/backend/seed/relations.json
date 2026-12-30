@@ -1,0 +1,102 @@
+[
+  {
+    "relation_id": "R001",
+    "source_theme_id": "T14",
+    "target_theme_id": "T13",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.9,
+    "correlation_window": null,
+    "label": "AI算力需求 -> 芯片与半导体",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R002",
+    "source_theme_id": "T13",
+    "target_theme_id": "T14",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.8,
+    "correlation_window": null,
+    "label": "半导体设备 -> 晶圆制造",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R003",
+    "source_theme_id": "T14",
+    "target_theme_id": "T28",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.7,
+    "correlation_window": null,
+    "label": "数据中心 -> 电力",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R004",
+    "source_theme_id": "T04",
+    "target_theme_id": "T05",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.85,
+    "correlation_window": null,
+    "label": "能源 -> 能源化工",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R005",
+    "source_theme_id": "T05",
+    "target_theme_id": "T06",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.5,
+    "correlation_window": null,
+    "label": "能源化工 -> 工业材料",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R006",
+    "source_theme_id": "T06",
+    "target_theme_id": "T11",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.7,
+    "correlation_window": null,
+    "label": "铜 -> 电力设备 -> 新能源",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R007",
+    "source_theme_id": "T11",
+    "target_theme_id": "T19",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.6,
+    "correlation_window": null,
+    "label": "新能源 -> 电动汽车",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R008",
+    "source_theme_id": "T03",
+    "target_theme_id": "T01",
+    "relation_type": "macro",
+    "relation_strength": 0.75,
+    "correlation_window": null,
+    "label": "黄金 <-> 美元指数（负相关）",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R009",
+    "source_theme_id": "T03",
+    "target_theme_id": "T02",
+    "relation_type": "macro",
+    "relation_strength": 0.65,
+    "correlation_window": null,
+    "label": "黄金 <-> 美国实际利率",
+    "updated_at": "2026-12-18"
+  },
+  {
+    "relation_id": "R010",
+    "source_theme_id": "T12",
+    "target_theme_id": "T30",
+    "relation_type": "supply_chain",
+    "relation_strength": 0.8,
+    "correlation_window": null,
+    "label": "新能源材料 <-> 稀有金属",
+    "updated_at": "2026-12-18"
+  }
+]

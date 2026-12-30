@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-21",
+  "note": "界面快照（存图）配置草案；format: html(默认)/png/both；路由参数与前端路由约定一致；输出文件名 = file_template + 扩展名，同名追加 _2",
+  "configs": [
+    {
+      "config_id": "radar_overview",
+      "name": "全球产业雷达",
+      "route": "/industry?period={period}&metric={metric}&level={level}&sign_mode={sign_mode}",
+      "params": {
+        "period": "1W",
+        "metric": "return_rate",
+        "level": "theme",
+        "sign_mode": "center_out"
+      },
+      "viewport": "1600x1000",
+      "full_page": true,
+      "selector": "",
+      "format": "html",
+      "file_template": "{config_id}_{datetime}",
+      "output_dir": "runtime/exports",
+      "enabled": true
+    },
+    {
+      "config_id": "themes_admin",
+      "name": "管理中心",
+      "route": "/themes",
+      "params": {},
+      "viewport": "1600x1000",
+      "full_page": true,
+      "selector": "",
+      "format": "html",
+      "file_template": "{config_id}_{datetime}",
+      "output_dir": "runtime/exports",
+      "enabled": true
+    },
+    {
+      "config_id": "theme_detail",
+      "name": "主题详情",
+      "route": "/themes/{theme_id}",
+      "params": {
+        "theme_id": "T03"
+      },
+      "viewport": "1600x1000",
+      "full_page": true,
+      "selector": "",
+      "format": "html",
+      "file_template": "{config_id}_{datetime}",
+      "output_dir": "runtime/exports",
+      "enabled": true
+    },
+    {
+      "config_id": "product_detail",
+      "name": "产品详情",
+      "route": "/products/{product_id}",
+      "params": {
+        "product_id": "gc_comex"
+      },
+      "viewport": "1600x1000",
+      "full_page": true,
+      "selector": "",
+      "format": "html",
+      "file_template": "{config_id}_{datetime}",
+      "output_dir": "runtime/exports",
+      "enabled": true
+    },
+    {
+      "config_id": "history_trend",
+      "name": "历史趋势",
+      "route": "/history?ids={ids}&period={period}",
+      "params": {
+        "ids": "gc_comex,btc",
+        "period": "1Y"
+      },
+      "viewport": "1600x1000",
+      "full_page": true,
+      "selector": "",
+      "format": "html",
+      "file_template": "{config_id}_{datetime}",
+      "output_dir": "runtime/exports",
+      "enabled": true
+    }
+  ]
+}

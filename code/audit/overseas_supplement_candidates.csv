@@ -1,0 +1,21 @@
+﻿theme_id,theme_name,target_region,candidate_name,symbol,exchange,currency,asset_type,product_role,planned_provider,verification_status,rationale_note
+T13,芯片与半导体,US,VanEck半导体ETF,SMH,NASDAQ,USD,etf,核心代表产品,sina_us,待核验,美国半导体行业ETF，与已配置SOXX互补/SOXX替代候选
+T13,芯片与半导体,US,英伟达,NVDA,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,AI算力芯片设计龙头（美国）
+T13,芯片与半导体,US,AMD,AMD,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,CPU/GPU芯片设计（美国）
+T13,芯片与半导体,US,博通,AVGO,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,半导体/网络芯片（美国）
+T13,芯片与半导体,US,美光科技,MU,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,存储芯片（美国）
+T13,芯片与半导体,US,应用材料,AMAT,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,半导体设备（美国）
+T13,芯片与半导体,US,泛林集团,LRCX,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,半导体设备（美国）
+T13,芯片与半导体,US,科磊,KLAC,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,半导体设备/检测（美国）
+T13,芯片与半导体,US,台积电ADR,TSM,NYSE,USD,stock,核心代表产品,sina_us,待核验,晶圆制造；为台湾企业的美股ADR（需明确区域归属口径：台湾暴露/USD计价）
+T13,芯片与半导体,US,阿斯麦ADR,ASML,NASDAQ,USD,stock,核心代表产品,sina_us,待核验,光刻机设备；欧洲（荷兰）企业美股ADR（需明确区域归属口径）
+T13,芯片与半导体,TW,元大台湾50ETF(区域基准),EWT,AMEX,USD,etf,区域基准产品,sina_us,待核验,美国上市台湾宽基ETF，非纯半导体（仅作区域基准/辅助，不冒充行业暴露）
+T13,芯片与半导体,KR,iShares韩国ETF(区域基准),EWY,AMEX,USD,etf,区域基准产品,sina_us,待核验,美国上市韩国宽基ETF，非纯半导体（仅作区域基准/辅助）
+T13,芯片与半导体,JP,iShares日本ETF(区域基准),EWJ,AMEX,USD,etf,区域基准产品,sina_us,待核验,美国上市日本宽基ETF，非纯半导体（仅作区域基准/辅助）
+T13,芯片与半导体,EU,iShares欧洲ETF系列(区域基准),EWG/EWU/EWQ,AMEX,USD,etf,区域基准产品,sina_us,待核验,美国上市欧洲国家宽基ETF，非纯半导体（仅作区域基准）
+T13,芯片与半导体,TW,台积电(台股),2330,TWSE,TWD,stock,核心代表产品,待核验(eastmoney? 需验证),待核验,台股本地计价与本地市场表现；当前免费源未确认支持TWSE日K
+T13,芯片与半导体,KR,三星电子,005930,KRX,KRW,stock,核心代表产品,待核验(eastmoney? 需验证),待核验,韩国存储/半导体；当前免费源未确认支持KRX日K
+T13,芯片与半导体,KR,SK海力士,000660,KRX,KRW,stock,核心代表产品,待核验(eastmoney? 需验证),待核验,韩国存储芯片；当前免费源未确认支持KRX日K
+T13,芯片与半导体,JP,东京电子,8035,TSE,JPY,stock,核心代表产品,待核验(eastmoney? 需验证),待核验,日本半导体设备；当前免费源未确认支持TSE日K
+T13,芯片与半导体,JP,爱德万测试,6857,TSE,JPY,stock,核心代表产品,待核验(eastmoney? 需验证),待核验,日本半导体测试设备；当前免费源未确认支持TSE日K
+T13,芯片与半导体,EU,阿斯麦(阿姆斯特丹),ASML,XETRA/EURONEXT,EUR,stock,核心代表产品,待核验(eastmoney? 需验证),待核验,欧洲本地上市半导体设备；当前免费源未确认支持欧股日K

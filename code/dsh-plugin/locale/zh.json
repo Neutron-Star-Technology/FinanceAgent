@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "全球市场雷达",
+    "description": "在对话中读取本机 Global Market Radar 的压缩快照、流动性雷达和规则结论。工具只访问 http://127.0.0.1:8000，返回 GMR 已压缩的 JSON。流动性是代理指标，不是真实资金净流入；当前不能据此判断全球产业趋势；结果仅供观察，不构成买卖建议；缺失数据保持缺失，不能当成 0。使用前请先启动带 /api/snapshot、/api/liquidity/radar、/api/overview/conclusion 的 GMR 后端。"
+  }
+}

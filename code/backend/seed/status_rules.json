@@ -1,0 +1,10 @@
+{
+  "insufficient_coverage": 0.6,
+  "min_bars": 20,
+  "abnormal_abs_z": 2.5,
+  "reversal_min_abs_value": 1.0,
+  "strong_threshold": 0.5,
+  "mild_threshold": 0.15,
+  "strong_momentum_threshold": 0.1,
+  "notes": "主题状态判定阈值（可调）；优先级：数据不足 > 异常波动 > 趋势反转 > 五档趋势"
+}

@@ -1,0 +1,1073 @@
+[
+  {
+    "theme_id": "T01",
+    "product_id": "dxy",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T01",
+    "product_id": "eurusd",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T01",
+    "product_id": "usdjpy",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T01",
+    "product_id": "usdcnh",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T01",
+    "product_id": "gbpusd",
+    "weight": 15.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T02",
+    "product_id": "us10y",
+    "weight": 26.32,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T02",
+    "product_id": "us2y",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T02",
+    "product_id": "us30y",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T02",
+    "product_id": "cn10y",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T02",
+    "product_id": "lqd",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T03",
+    "product_id": "gc_comex",
+    "weight": 26.32,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T03",
+    "product_id": "au_shfe",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T03",
+    "product_id": "si_comex",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T03",
+    "product_id": "platinum_etf",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T03",
+    "product_id": "gld",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T04",
+    "product_id": "wti",
+    "weight": 26.32,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T04",
+    "product_id": "brent",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T04",
+    "product_id": "ng",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T04",
+    "product_id": "coal_etf",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T04",
+    "product_id": "fu_shfe",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T05",
+    "product_id": "pta",
+    "weight": 23.52,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T05",
+    "product_id": "methanol",
+    "weight": 23.53,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T05",
+    "product_id": "eg",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T05",
+    "product_id": "lldpe",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T05",
+    "product_id": "bitumen",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T06",
+    "product_id": "cu_shfe",
+    "weight": 26.32,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T06",
+    "product_id": "al_shfe",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T06",
+    "product_id": "ni_shfe",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T06",
+    "product_id": "zn_shfe",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T06",
+    "product_id": "sn_shfe",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T07",
+    "product_id": "i_dce",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T07",
+    "product_id": "rb_shfe",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T07",
+    "product_id": "hc_shfe",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T07",
+    "product_id": "jm_dce",
+    "weight": 15.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T07",
+    "product_id": "j_dce",
+    "weight": 15.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T08",
+    "product_id": "cbot_s",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T08",
+    "product_id": "soymeal",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T08",
+    "product_id": "cbot_c",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T08",
+    "product_id": "cbot_w",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T08",
+    "product_id": "japonica",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T09",
+    "product_id": "cotton",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T09",
+    "product_id": "sugar",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T09",
+    "product_id": "coffee",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T09",
+    "product_id": "cocoa",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T09",
+    "product_id": "rubber",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T10",
+    "product_id": "hog",
+    "weight": 27.78,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T10",
+    "product_id": "egg",
+    "weight": 22.21,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T10",
+    "product_id": "cattle",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T10",
+    "product_id": "wens",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T10",
+    "product_id": "lihua",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T11",
+    "product_id": "pv_etf",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T11",
+    "product_id": "newenergy_etf",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T11",
+    "product_id": "goldwind",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T11",
+    "product_id": "sungrow",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T11",
+    "product_id": "hydr",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T12",
+    "product_id": "li_carbonate",
+    "weight": 31.25,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T12",
+    "product_id": "silicon",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T12",
+    "product_id": "polysilicon",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T12",
+    "product_id": "huayou",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T13",
+    "product_id": "chip_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T13",
+    "product_id": "smic",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T13",
+    "product_id": "jcet",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T13",
+    "product_id": "semi_equip",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T13",
+    "product_id": "soxx",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T14",
+    "product_id": "ai_etf",
+    "weight": 23.52,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T14",
+    "product_id": "aiq",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T14",
+    "product_id": "dtcr",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T14",
+    "product_id": "cambricon",
+    "weight": 23.53,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T14",
+    "product_id": "iflytek",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T15",
+    "product_id": "robot_etf",
+    "weight": 23.52,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T15",
+    "product_id": "botz",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T15",
+    "product_id": "robo",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T15",
+    "product_id": "estun",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T15",
+    "product_id": "inovance",
+    "weight": 23.53,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T16",
+    "product_id": "ita",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T16",
+    "product_id": "ufo",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T16",
+    "product_id": "arkx",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T16",
+    "product_id": "china_sat",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T16",
+    "product_id": "aero_etf",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T17",
+    "product_id": "mil_etf",
+    "weight": 21.06,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T17",
+    "product_id": "cs_ship",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T17",
+    "product_id": "sac",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T17",
+    "product_id": "avic_optics",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T17",
+    "product_id": "shld",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T18",
+    "product_id": "software_etf",
+    "weight": 21.06,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T18",
+    "product_id": "cloud_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T18",
+    "product_id": "telecom_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T18",
+    "product_id": "internet_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T18",
+    "product_id": "data_port",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T19",
+    "product_id": "ev_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T19",
+    "product_id": "smartcar_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T19",
+    "product_id": "driv",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T19",
+    "product_id": "tsla",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T19",
+    "product_id": "fuyao",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T20",
+    "product_id": "innov_drug_etf",
+    "weight": 21.06,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T20",
+    "product_id": "bio_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T20",
+    "product_id": "meddev_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T20",
+    "product_id": "medical_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T20",
+    "product_id": "ibb",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T21",
+    "product_id": "food_etf",
+    "weight": 21.06,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T21",
+    "product_id": "appliance_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T21",
+    "product_id": "consumer_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T21",
+    "product_id": "tourism_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T21",
+    "product_id": "xlp",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T22",
+    "product_id": "shenzhou_hk",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T22",
+    "product_id": "heilan",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T22",
+    "product_id": "sunpaper",
+    "weight": 25.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T22",
+    "product_id": "oppein",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T22",
+    "product_id": "yutong_pack",
+    "weight": 18.75,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T23",
+    "product_id": "game_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T23",
+    "product_id": "film_etf",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T23",
+    "product_id": "media_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T23",
+    "product_id": "phoenix_media",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T23",
+    "product_id": "meta",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T24",
+    "product_id": "bank_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T24",
+    "product_id": "broker_etf",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T24",
+    "product_id": "pingan",
+    "weight": 22.22,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T24",
+    "product_id": "eastmoney",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T24",
+    "product_id": "xlf",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T25",
+    "product_id": "re_etf",
+    "weight": 23.52,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T25",
+    "product_id": "vanke",
+    "weight": 23.53,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T25",
+    "product_id": "poly_prop",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T25",
+    "product_id": "zs_wuye",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T25",
+    "product_id": "vnq",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T26",
+    "product_id": "conch",
+    "weight": 21.06,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T26",
+    "product_id": "kibing",
+    "weight": 15.79,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T26",
+    "product_id": "cscec",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T26",
+    "product_id": "infra_etf",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T26",
+    "product_id": "sany",
+    "weight": 21.05,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T27",
+    "product_id": "ec_index",
+    "weight": 23.52,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T27",
+    "product_id": "air_china",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T27",
+    "product_id": "hsr",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T27",
+    "product_id": "expwy",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T27",
+    "product_id": "sf_hold",
+    "weight": 23.53,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T28",
+    "product_id": "power_etf",
+    "weight": 23.52,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T28",
+    "product_id": "cye",
+    "weight": 23.53,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T28",
+    "product_id": "enn",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T28",
+    "product_id": "cq_water",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T28",
+    "product_id": "xlu",
+    "weight": 17.65,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T29",
+    "product_id": "env_etf",
+    "weight": 28.57,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T29",
+    "product_id": "carbon_etf",
+    "weight": 28.57,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T29",
+    "product_id": "gem",
+    "weight": 21.43,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T29",
+    "product_id": "icln",
+    "weight": 21.43,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T30",
+    "product_id": "rare_etf",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T30",
+    "product_id": "north_rare",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T30",
+    "product_id": "xm_tungsten",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T30",
+    "product_id": "hunan_gold",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T30",
+    "product_id": "cmoc",
+    "weight": 20.0,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T31",
+    "product_id": "btc",
+    "weight": 27.78,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T31",
+    "product_id": "eth",
+    "weight": 22.21,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T31",
+    "product_id": "ibit",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T31",
+    "product_id": "bito",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  },
+  {
+    "theme_id": "T31",
+    "product_id": "coin",
+    "weight": 16.67,
+    "weight_method": "draft-importance-v1",
+    "effective_date": "2026-12-18"
+  }
+]

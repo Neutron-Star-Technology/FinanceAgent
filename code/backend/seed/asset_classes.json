@@ -1,0 +1,506 @@
+[
+  {
+    "asset_class_id": "A01",
+    "name": "全球股票",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 1,
+    "description": "全球主要股票市场基准（以美股/中国上市 ETF 为代理）",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S1",
+    "name": "美国",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S2",
+    "name": "欧洲",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S3",
+    "name": "中国",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S4",
+    "name": "香港",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 4,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S5",
+    "name": "日本",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 5,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S6",
+    "name": "印度",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 6,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S7",
+    "name": "韩国",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 7,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S8",
+    "name": "台湾",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 8,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S9",
+    "name": "新兴市场",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 9,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A01-S10",
+    "name": "全球",
+    "parent_id": "A01",
+    "level": 2,
+    "display_order": 10,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A02",
+    "name": "国债",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 2,
+    "description": "主要经济体国债收益率曲线（数值为收益率%，原始变化按 bp 计）",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A02-S1",
+    "name": "美国",
+    "parent_id": "A02",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A02-S2",
+    "name": "中国",
+    "parent_id": "A02",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A03",
+    "name": "信用债",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 3,
+    "description": "投资级 / 高收益 / 新兴市场主权债 ETF（以价格表现作为代理，非直接利差）",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A03-S1",
+    "name": "投资级",
+    "parent_id": "A03",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A03-S2",
+    "name": "高收益",
+    "parent_id": "A03",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A03-S3",
+    "name": "新兴市场主权债",
+    "parent_id": "A03",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04",
+    "name": "外汇",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 4,
+    "description": "主要货币对与美元指数",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S1",
+    "name": "美元",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S2",
+    "name": "欧元",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S3",
+    "name": "日元",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S4",
+    "name": "英镑",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 4,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S5",
+    "name": "瑞郎",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 5,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S6",
+    "name": "人民币",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 6,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A04-S7",
+    "name": "商品货币",
+    "parent_id": "A04",
+    "level": 2,
+    "display_order": 7,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A05",
+    "name": "利率与货币市场",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 5,
+    "description": "政策利率 / 货币市场短端利率（公开免费数据源待接入）",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A05-S1",
+    "name": "主要融资市场",
+    "parent_id": "A05",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A06",
+    "name": "贵金属",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 6,
+    "description": "黄金、白银、铂金、钯金",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A06-S1",
+    "name": "黄金",
+    "parent_id": "A06",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A06-S2",
+    "name": "白银",
+    "parent_id": "A06",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A06-S3",
+    "name": "铂金",
+    "parent_id": "A06",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A06-S4",
+    "name": "钯金",
+    "parent_id": "A06",
+    "level": 2,
+    "display_order": 4,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A07",
+    "name": "能源",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 7,
+    "description": "原油、天然气",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A07-S1",
+    "name": "原油",
+    "parent_id": "A07",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A07-S2",
+    "name": "天然气",
+    "parent_id": "A07",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08",
+    "name": "工业金属",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 8,
+    "description": "铜铝镍锌锡与黑色金属",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08-S1",
+    "name": "铜",
+    "parent_id": "A08",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08-S2",
+    "name": "铝",
+    "parent_id": "A08",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08-S3",
+    "name": "镍",
+    "parent_id": "A08",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08-S4",
+    "name": "锌",
+    "parent_id": "A08",
+    "level": 2,
+    "display_order": 4,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08-S5",
+    "name": "锡",
+    "parent_id": "A08",
+    "level": 2,
+    "display_order": 5,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A08-S6",
+    "name": "黑色金属",
+    "parent_id": "A08",
+    "level": 2,
+    "display_order": 6,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A09",
+    "name": "农产品",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 9,
+    "description": "谷物、油籽、软商品",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A09-S1",
+    "name": "谷物",
+    "parent_id": "A09",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A09-S2",
+    "name": "油籽",
+    "parent_id": "A09",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A09-S3",
+    "name": "软商品",
+    "parent_id": "A09",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A10",
+    "name": "数字资产",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 10,
+    "description": "主流加密资产及其合规 ETF 代理",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A10-S1",
+    "name": "主流加密资产",
+    "parent_id": "A10",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A11",
+    "name": "房地产与收益型资产",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 11,
+    "description": "REITs 与房地产 ETF",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A11-S1",
+    "name": "REITs",
+    "parent_id": "A11",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A11-S2",
+    "name": "房地产",
+    "parent_id": "A11",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A12",
+    "name": "其他资产",
+    "parent_id": null,
+    "level": 1,
+    "display_order": 12,
+    "description": "电力、航运、碳交易（以板块指数/ETF 代理）",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A12-S1",
+    "name": "电力",
+    "parent_id": "A12",
+    "level": 2,
+    "display_order": 1,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A12-S2",
+    "name": "航运",
+    "parent_id": "A12",
+    "level": 2,
+    "display_order": 2,
+    "description": "",
+    "enabled": 1
+  },
+  {
+    "asset_class_id": "A12-S3",
+    "name": "碳交易",
+    "parent_id": "A12",
+    "level": 2,
+    "display_order": 3,
+    "description": "",
+    "enabled": 1
+  }
+]

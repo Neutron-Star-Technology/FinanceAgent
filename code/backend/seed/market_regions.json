@@ -1,0 +1,17 @@
+[
+  {"region_code": "CN", "name": "中国内地", "kind": "country", "default_currency": "CNY", "timezone": "Asia/Shanghai", "calendar_id": "cn", "display_order": 10, "enabled": 1},
+  {"region_code": "US", "name": "美国", "kind": "country", "default_currency": "USD", "timezone": "America/New_York", "calendar_id": "us", "display_order": 20, "enabled": 1},
+  {"region_code": "EU", "name": "欧洲", "kind": "region", "default_currency": "EUR", "timezone": "Europe/London", "calendar_id": "eu", "display_order": 30, "enabled": 1},
+  {"region_code": "JP", "name": "日本", "kind": "country", "default_currency": "JPY", "timezone": "Asia/Tokyo", "calendar_id": "jp", "display_order": 40, "enabled": 1},
+  {"region_code": "KR", "name": "韩国", "kind": "country", "default_currency": "KRW", "timezone": "Asia/Seoul", "calendar_id": "kr", "display_order": 50, "enabled": 1},
+  {"region_code": "TW", "name": "中国台湾", "kind": "region", "default_currency": "TWD", "timezone": "Asia/Taipei", "calendar_id": "tw", "display_order": 60, "enabled": 1},
+  {"region_code": "IN", "name": "印度", "kind": "country", "default_currency": "INR", "timezone": "Asia/Kolkata", "calendar_id": "in", "display_order": 70, "enabled": 1},
+  {"region_code": "HK", "name": "中国香港", "kind": "region", "default_currency": "HKD", "timezone": "Asia/Hong_Kong", "calendar_id": "hk", "display_order": 80, "enabled": 1},
+  {"region_code": "CA", "name": "加拿大", "kind": "country", "default_currency": "CAD", "timezone": "America/Toronto", "calendar_id": "ca", "display_order": 90, "enabled": 1},
+  {"region_code": "AU", "name": "澳大利亚", "kind": "country", "default_currency": "AUD", "timezone": "Australia/Sydney", "calendar_id": "au", "display_order": 100, "enabled": 1},
+  {"region_code": "SEA", "name": "东南亚", "kind": "region", "default_currency": "USD", "timezone": "Asia/Singapore", "calendar_id": "sea", "display_order": 110, "enabled": 1},
+  {"region_code": "LATAM", "name": "拉丁美洲", "kind": "region", "default_currency": "USD", "timezone": "America/Sao_Paulo", "calendar_id": "latam", "display_order": 120, "enabled": 1},
+  {"region_code": "ME", "name": "中东", "kind": "region", "default_currency": "USD", "timezone": "Asia/Riyadh", "calendar_id": "me", "display_order": 130, "enabled": 1},
+  {"region_code": "GLOBAL", "name": "全球/跨国", "kind": "global", "default_currency": "USD", "timezone": "UTC", "calendar_id": "global", "display_order": 140, "enabled": 1},
+  {"region_code": "OTHER", "name": "其他", "kind": "region", "default_currency": "USD", "timezone": "UTC", "calendar_id": "other", "display_order": 150, "enabled": 1}
+]
