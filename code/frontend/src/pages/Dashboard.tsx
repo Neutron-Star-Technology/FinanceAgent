@@ -88,6 +88,7 @@ export default function Dashboard() {
   const [scaleLocal, setScaleLocal] = useState<ScaleMode | null>(urlScale)
   const [sideOpen, setSideOpen] = useState(true)
   const [rightOpen, setRightOpen] = useState(true)
+  const [radarFull, setRadarFull] = useState(false)
   const [search, setSearch] = useState('')
   const [groupOpen, setGroupOpen] = useState<{ selected: boolean; hidden: boolean }>({ selected: true, hidden: true })
   const [advancedOpen, setAdvancedOpen] = useState(false)
@@ -100,6 +101,20 @@ export default function Dashboard() {
   const [themeDetail, setThemeDetail] = useState<any>(null)
   const [relGraph, setRelGraph] = useState<any>(null)
   const svgRef = useRef<SVGSVGElement>(null)
+
+  useEffect(() => {
+    if (!radarFull) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setRadarFull(false)
+    }
+    window.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [radarFull])
 
   const signMode: SignMode = signLocal || settings.sign_mode
   const scaleMode: ScaleMode = scaleLocal || settings.scale_mode
@@ -651,10 +666,17 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="card relative p-3">
+          <div className={radarFull ? 'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white p-3 sm:p-4' : 'card relative p-3'}>
+            <button
+              className="btn btn-xs absolute right-3 top-3 z-30 bg-white/95 shadow-sm"
+              onClick={() => setRadarFull((v) => !v)}
+              title={radarFull ? '退出全屏（Esc）' : '全屏查看雷达图'}
+            >
+              {radarFull ? '⤡ 退出全屏（Esc）' : '⤢ 全屏'}
+            </button>
             {loading && <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/60 text-sm text-slate-500">加载中…</div>}
             {error ? (
-              <div className="flex h-[520px] flex-col items-center justify-center gap-2 text-sm text-red-600">
+              <div className={`${radarFull ? 'flex-1' : 'h-[520px]'} flex flex-col items-center justify-center gap-2 text-sm text-red-600`}>
                 <div>加载失败：{error}</div>
                 <button className="btn btn-xs" onClick={() => setPeriod((p: string) => p)}>重试</button>
               </div>
@@ -678,13 +700,15 @@ export default function Dashboard() {
                 caption={caption}
                 showEnvelope={showEnvelope}
                 labelFocusIds={focusIds}
+                fillHeight={radarFull}
+                className={radarFull ? 'min-h-0 flex-1' : ''}
               />
             )}
-            <div className="mt-1 flex flex-wrap items-center justify-between gap-1 px-1 text-[11px] text-slate-500">
+            <div className="mt-1 flex shrink-0 flex-wrap items-center justify-between gap-1 px-1 text-[11px] text-slate-500">
               <span>共 {allItems.length} 个{levelLabel}、{validCount} 有效、{allItems.length - validCount} 缺失/过期{level === 'theme' ? `（已隐藏 ${allItems.length - items.length}）` : ''} · 形状+文字双通道：▲涨 ▼跌 ●近零 ◆异常 ○缺失</span>
               <span>缩放 {zoom.toFixed(2)}x · 旋转 {rotation}° · {asOf ? `回放 ${asOf}` : '最新一期'}</span>
             </div>
-            <div className="mt-1 px-1 text-[10.5px] text-slate-400">
+            <div className="mt-1 shrink-0 px-1 text-[10.5px] text-slate-400">
               提示：悬停射线查看详情 · 点击选中（标签优先显示选中/前后5名，其余弱化并可悬停查看）· 双击主题/产品进入详情页 · 滚轮缩放 · 拖动旋转
               {level === 'theme' && ' · 点击主题后可在右侧“展开二级分类”'}
             </div>

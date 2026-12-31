@@ -40,6 +40,8 @@ interface Props {
   showEnvelope?: boolean
   labelFocusIds?: string[]
   focusCount?: number
+  fillHeight?: boolean
+  className?: string
 }
 
 function textWidth(s: string, fs: number) {
@@ -59,7 +61,7 @@ export default function RadarChart(props: Props) {
   const {
     items, metric, signMode, scaleMode, colorUp, colorDown, selectedId,
     onSelect, onDoubleClick, zoom, rotation, onZoomChange, onRotationChange, svgRef, watermark, caption,
-    showEnvelope = true, labelFocusIds, focusCount = 5,
+    showEnvelope = true, labelFocusIds, focusCount = 5, fillHeight = false, className = '',
   } = props
   const wrapRef = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<{ item: RadarItem; x: number; y: number } | null>(null)
@@ -368,12 +370,13 @@ export default function RadarChart(props: Props) {
   const legendY = H - 16
   const hoverHas = hover ? hasValue(hover.item) : false
   return (
-    <div ref={wrapRef} className="relative select-none" onPointerDown={onPointerDown}>
+    <div ref={wrapRef} className={`relative select-none ${className}`} onPointerDown={onPointerDown}>
       <svg
         ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full cursor-grab active:cursor-grabbing"
+        preserveAspectRatio="xMidYMid meet"
+        className={`${fillHeight ? 'h-full w-full' : 'h-auto w-full'} cursor-grab active:cursor-grabbing`}
         fontFamily='"Microsoft YaHei", "PingFang SC", sans-serif'
         onClick={() => {
           if (!dragRef.current?.moved) onSelect(null)
