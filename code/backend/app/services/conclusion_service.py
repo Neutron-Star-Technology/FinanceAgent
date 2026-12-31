@@ -25,8 +25,8 @@ def _fmt_theme_list(rows: list[dict]) -> str:
     return "、".join(f"{x['name']} {x['value']:+.2f}%" for x in rows)
 
 
-def build_rule_conclusion(period: str = "1W") -> dict:
-    snap = build_snapshot(period)
+def build_rule_conclusion(period: str = "1W", as_of: str | None = None) -> dict:
+    snap = build_snapshot(period, as_of)
     cn = snap["industry"]["cn"]
     us = snap["industry"]["us"]
     liq = snap["liquidity"]
@@ -272,13 +272,15 @@ def _call_harness(period: str, rule: dict) -> dict:
     return _normalize_ai(parsed, text, rule, meta)
 
 
-def get_conclusion(period: str = "1W", use_ai: bool = True, force: bool = False) -> dict:
-    rule = build_rule_conclusion(period)
+def get_conclusion(period: str = "1W", use_ai: bool = True, force: bool = False,
+                   as_of: str | None = None) -> dict:
+    rule = build_rule_conclusion(period, as_of)
     provider_pref = (os.environ.get("GMR_AI_PROVIDER") or "auto").strip().lower()
     key_ok = deepseek_configured()
     out = {
         "period": period,
         "as_of": rule["as_of"],
+        "replay_as_of": as_of or None,
         "mode": rule["mode"],
         "rule": {k: v for k, v in rule.items() if k != "snapshot"},
         "ai": None,

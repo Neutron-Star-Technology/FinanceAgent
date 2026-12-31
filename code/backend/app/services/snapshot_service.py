@@ -11,8 +11,8 @@ from . import liquidity_service, market_service, overview_service
 SCHEMA = "gmr.snapshot.v1"
 
 
-def _theme_rank(period: str, market: str) -> dict:
-    radar = market_service.get_radar(period, "return_rate", "theme", None, market)
+def _theme_rank(period: str, market: str, as_of: str | None = None) -> dict:
+    radar = market_service.get_radar(period, "return_rate", "theme", None, market, as_of=as_of)
     items = [x for x in (radar.get("items") or []) if x.get("value") is not None]
     items.sort(key=lambda x: x["value"], reverse=True)
     def slim(x):
@@ -30,8 +30,8 @@ def _theme_rank(period: str, market: str) -> dict:
     }
 
 
-def _slim_liquidity(period: str) -> dict:
-    raw = liquidity_service.get_liquidity_radar(period)
+def _slim_liquidity(period: str, as_of: str | None = None) -> dict:
+    raw = liquidity_service.get_liquidity_radar(period, as_of=as_of)
     out = {}
     for scope in raw["scopes"]:
         metrics = []
@@ -48,12 +48,15 @@ def _slim_liquidity(period: str) -> dict:
     return out
 
 
-def build_snapshot(period: str = "1W") -> dict:
+def build_snapshot(period: str = "1W", as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    _, anomalies, _ = overview_service._theme_views(period)
-    div = overview_service.get_divergences(period, limit=3)
-    latest = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
+    _, anomalies, _ = overview_service._theme_views(period, as_of)
+    div = overview_service.get_divergences(period, as_of, limit=3)
+    if as_of:
+        latest = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d' AND timestamp<=?", (as_of,)) or {}).get("m") or ""
+    else:
+        latest = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
     snap = {
         "schema": SCHEMA,
         "period": period,
@@ -65,10 +68,11 @@ def build_snapshot(period: str = "1W") -> dict:
             "结论仅供观察，不构成投资建议",
         ],
         "industry": {
-            "cn": _theme_rank(period, "cn"),
-            "us": _theme_rank(period, "us"),
+            "cn": _theme_rank(period, "cn", as_of),
+            "us": _theme_rank(period, "us", as_of),
         },
-        "liquidity": _slim_liquidity(period),
+        "liquidity": _slim_liquidity(period, as_of),
+        "replay_as_of": as_of or None,
         "anomalies": [
             {"id": a["product_id"], "name": a["product_name"], "z": a["z_score"],
              "return_text": a.get("return_text"), "theme": a.get("theme_name")}

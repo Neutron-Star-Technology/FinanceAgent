@@ -53,9 +53,9 @@ def _pct_series(points: list[tuple[str, float]]) -> tuple[list[str], list[float]
     return dates, vals
 
 
-def build_return_series() -> dict:
-    """构建各实体日收益/日变化序列（用于相关系数）。"""
-    key = ("series", _stamp())
+def build_return_series(as_of: str | None = None) -> dict:
+    """构建各实体日收益/日变化序列（用于相关系数）；as_of 非空时按 <= as_of 截断。"""
+    key = ("series", _stamp(), as_of or "")
     if key in _CACHE:
         return _CACHE[key]
     out: dict = {}
@@ -63,8 +63,13 @@ def build_return_series() -> dict:
     products = db.query("SELECT * FROM product WHERE active=1")
     prod_by_id = {p["product_id"]: p for p in products}
     weights = indicator_service.get_weights_by_theme()
-    rows = db.query(
-        "SELECT product_id, timestamp, close FROM market_data WHERE period='1d' ORDER BY product_id, timestamp ASC")
+    if as_of:
+        rows = db.query(
+            "SELECT product_id, timestamp, close FROM market_data WHERE period='1d' AND timestamp<=? "
+            "ORDER BY product_id, timestamp ASC", (as_of,))
+    else:
+        rows = db.query(
+            "SELECT product_id, timestamp, close FROM market_data WHERE period='1d' ORDER BY product_id, timestamp ASC")
     closes_by_pid: dict[str, list[tuple[str, float]]] = {}
     for r in rows:
         if r.get("close") is None:
@@ -103,7 +108,13 @@ def build_return_series() -> dict:
             out[f"theme:{tid}"] = {"type": "theme", "id": tid, "name": t["theme_name"],
                                    "dates": ds, "values": vs, "unit": "%", "kind": "区间日收益(%)"}
     # 资产标的：价格/波动率→日涨跌幅(%)；收益率→日变动(bp)
-    obs_rows = db.query("SELECT instrument_id, date, close FROM instrument_observation ORDER BY instrument_id, date ASC")
+    if as_of:
+        obs_rows = db.query(
+            "SELECT instrument_id, date, close FROM instrument_observation WHERE date<=? "
+            "ORDER BY instrument_id, date ASC", (as_of,))
+    else:
+        obs_rows = db.query(
+            "SELECT instrument_id, date, close FROM instrument_observation ORDER BY instrument_id, date ASC")
     obs_by_iid: dict[str, list[tuple[str, float]]] = {}
     for r in obs_rows:
         if r.get("close") is None:
@@ -168,13 +179,14 @@ def _corr(center: dict, other: dict, window: int) -> dict | None:
             "common_start": used[0], "common_end": used[-1]}
 
 
-def _entity_meta(etype: str, eid: str, period: str, snap: dict, maps_cache: dict) -> dict | None:
+def _entity_meta(etype: str, eid: str, period: str, snap: dict, maps_cache: dict,
+                 as_of: str | None = None) -> dict | None:
     if etype == "theme":
         t = db.query_one("SELECT * FROM theme WHERE theme_id=? AND theme_level=1", (eid,))
         if not t:
             return None
         if "maps" not in maps_cache:
-            maps_cache["maps"] = market_service.get_maps()
+            maps_cache["maps"] = market_service.get_maps(as_of)
         products, ind_map, theme_map, mode = maps_cache["maps"]
         core = market_service.filter_market(
             [p for p in products if p["theme_id"] == eid and p.get("product_tier", "core_default") == "core_default"],
@@ -223,7 +235,7 @@ def _entity_meta(etype: str, eid: str, period: str, snap: dict, maps_cache: dict
         if "macro" not in maps_cache:
             maps_cache["macro"] = {}
         if eid not in maps_cache["macro"]:
-            maps_cache["macro"][eid] = v2_service._macro_view(ind, v2_service._macro_obs(eid))
+            maps_cache["macro"][eid] = v2_service._macro_view(ind, v2_service._macro_obs(eid, as_of))
         v = maps_cache["macro"][eid]
         return {
             "key": f"macro:{eid}", "type": "macro", "id": eid, "name": ind["name"],
@@ -239,7 +251,7 @@ def _entity_meta(etype: str, eid: str, period: str, snap: dict, maps_cache: dict
 
 def get_network(center_type: str = "theme", center_id: str = "T03", window: int = 120,
                 group: str = "all", min_strength: float = 0.0, period: str = "1W",
-                limit: int = 10) -> dict:
+                limit: int = 10, as_of: str | None = None) -> dict:
     if center_type not in ("theme", "instrument", "macro"):
         raise ValueError("不支持的实体类型")
     if period not in config.PERIOD_KEYS:
@@ -252,9 +264,9 @@ def get_network(center_type: str = "theme", center_id: str = "T03", window: int 
         min_strength = max(0.0, min(1.0, float(min_strength)))
     except Exception:  # noqa: BLE001
         min_strength = 0.0
-    snap = v2_service.instrument_snapshot()
+    snap = v2_service.instrument_snapshot(as_of)
     maps_cache: dict = {}
-    center = _entity_meta(center_type, center_id, period, snap, maps_cache)
+    center = _entity_meta(center_type, center_id, period, snap, maps_cache, as_of)
     if not center:
         raise ValueError("关联网络中心实体不存在")
     nodes: dict[str, dict] = {center["key"]: {**center, "is_center": True}}
@@ -278,7 +290,7 @@ def get_network(center_type: str = "theme", center_id: str = "T03", window: int 
                 continue
             ok = f"{otype}:{oid}"
             if ok not in nodes:
-                meta = _entity_meta(otype, oid, period, snap, maps_cache)
+                meta = _entity_meta(otype, oid, period, snap, maps_cache, as_of)
                 if not meta:
                     continue
                 nodes[ok] = {**meta, "is_center": False}
@@ -300,7 +312,7 @@ def get_network(center_type: str = "theme", center_id: str = "T03", window: int 
     # 统计相关（Pearson r）
     stat_excluded = None
     if group in ("all", "statistical") and center_type != "macro":
-        series = build_return_series()
+        series = build_return_series(as_of)
         ckey = f"{center_type}:{center_id}"
         cs = series.get(ckey)
         if not cs:
@@ -319,7 +331,7 @@ def get_network(center_type: str = "theme", center_id: str = "T03", window: int 
             found.sort(key=lambda x: abs(x[2]["r"]), reverse=True)
             for ok, os_, c in found[:max(1, limit)]:
                 if ok not in nodes:
-                    meta = _entity_meta(os_["type"], os_["id"], period, snap, maps_cache)
+                    meta = _entity_meta(os_["type"], os_["id"], period, snap, maps_cache, as_of)
                     if not meta:
                         continue
                     nodes[ok] = {**meta, "is_center": False}
@@ -346,7 +358,7 @@ def get_network(center_type: str = "theme", center_id: str = "T03", window: int 
     return {
         "center": center, "nodes": node_list, "edges": edges,
         "window": window, "window_options": WINDOW_OPTIONS,
-        "group": group, "min_strength": min_strength, "period": period,
+        "group": group, "min_strength": min_strength, "period": period, "as_of": as_of or None,
         "updated_at": max(latest_dates) if latest_dates else "",
         "stats": {"structural": sum(1 for e in edges if not e["is_statistical"]),
                   "statistical": sum(1 for e in edges if e["is_statistical"])},

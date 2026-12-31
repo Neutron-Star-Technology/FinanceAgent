@@ -58,7 +58,7 @@ export default function BreadthBars({ data, loading, error, redUp, colorUp, colo
           })}
         </div>
       )}
-      <div className="mt-2 text-[10.5px] text-slate-500">{data?.note} 口径版本：{data?.method_version || 'score_v1'}；红涨绿跌配色跟随系统设置（当前 {redUp ? '红涨绿跌' : '绿涨红跌'}）。</div>
+      <div className="mt-2 text-[10.5px] text-slate-500">{data?.note} 口径：第1版；红涨绿跌配色跟随系统设置（当前 {redUp ? '红涨绿跌' : '绿涨红跌'}）。</div>
     </div>
   )
 }

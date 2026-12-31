@@ -9,8 +9,8 @@ const H = 640
 const COL_X: Record<string, number> = { A: 120, B: 470, C: 815 }
 const GROUP_COLOR: Record<string, string> = { structural: '#2563EB', statistical: '#D97706' }
 
-export default function LayeredNetwork({ period, theme, classId, region, colorUp, colorDown, redUp }: {
-  period: string; theme: string; classId: string; region: string; colorUp: string; colorDown: string; redUp: boolean
+export default function LayeredNetwork({ period, theme, classId, region, colorUp, colorDown, redUp, asOf }: {
+  period: string; theme: string; classId: string; region: string; colorUp: string; colorDown: string; redUp: boolean; asOf?: string
 }) {
   const dataVersion = useDataRefresh((s) => s.version)
   const [relationType, setRelationType] = useState('all')
@@ -31,12 +31,13 @@ export default function LayeredNetwork({ period, theme, classId, region, colorUp
     if (theme) q.set('theme', theme)
     if (classId) q.set('class_id', classId)
     if (region) q.set('region', region)
+    if (asOf) q.set('as_of', asOf)
     apiGet(`/api/dashboard/network?${q.toString()}`)
       .then((d: any) => { if (alive) setData(d) })
       .catch((e: any) => { if (alive) setError(e?.message || '加载分层关联网络失败') })
       .finally(() => alive && setLoading(false))
     return () => { alive = false }
-  }, [period, theme, classId, region, relationType, minStrength, dataVersion, tick])
+  }, [period, theme, classId, region, relationType, minStrength, dataVersion, tick, asOf])
 
   useEffect(() => { setSelNode(null); setSelEdge(null) }, [period, theme, classId, region, relationType])
 

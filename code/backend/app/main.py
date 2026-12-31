@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import config, db
-from .api import assets, dashboard, global_v2, insight, macro, market, network, overview, products, review, screenshots, system, themes
+from .api import assets, dashboard, fund_flow, global_v2, insight, macro, market, network, overview, products, review, screenshots, system, themes
 from .services import sync_service
 from .utils import force_ipv4, now_iso
 
@@ -99,6 +99,7 @@ app.include_router(dashboard.router)
 app.include_router(global_v2.router)
 app.include_router(review.router)
 app.include_router(insight.router)
+app.include_router(fund_flow.router)
 
 
 @app.get("/api/root-info")
@@ -123,10 +124,11 @@ if config.FRONTEND_DIST.exists():
         except ValueError:
             return JSONResponse({"detail": "Not Found"}, status_code=404)
         if full_path and candidate.is_file():
-            return FileResponse(str(candidate))
+            headers = {"Cache-Control": "no-cache, no-store, must-revalidate"} if candidate.name == "index.html" else None
+            return FileResponse(str(candidate), headers=headers)
         index = config.FRONTEND_DIST / "index.html"
         if index.exists():
-            return FileResponse(str(index))
+            return FileResponse(str(index), headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
         return JSONResponse({"detail": "frontend index.html missing"}, status_code=404)
 else:
     @app.get("/")

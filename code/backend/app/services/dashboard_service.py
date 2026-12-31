@@ -70,7 +70,12 @@ def _sign(v, eps=1e-9):
     return 1 if v > eps else (-1 if v < -eps else 0)
 
 
-def _latest_dates():
+def _latest_dates(as_of: str | None = None):
+    if as_of:
+        mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d' AND timestamp<=?", (as_of,)) or {}).get("m") or ""
+        inst = (db.query_one("SELECT MAX(date) AS m FROM instrument_observation WHERE date<=?", (as_of,)) or {}).get("m") or ""
+        macro = (db.query_one("SELECT MAX(report_date) AS m FROM macro_observation WHERE report_date<=?", (as_of,)) or {}).get("m") or ""
+        return mkt, inst, macro
     mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
     inst = (db.query_one("SELECT MAX(date) AS m FROM instrument_observation") or {}).get("m") or ""
     macro = (db.query_one("SELECT MAX(report_date) AS m FROM macro_observation") or {}).get("m") or ""
@@ -406,25 +411,25 @@ def _overall_state(dims: dict, period: str) -> dict:
     }
 
 
-def get_overview(period: str = "1W") -> dict:
+def get_overview(period: str = "1W", as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    snap = v2_service.instrument_snapshot()
-    macro = v2_service.get_macro_overview(None, period)
+    snap = v2_service.instrument_snapshot(as_of)
+    macro = v2_service.get_macro_overview(None, period, as_of)
     dims = _dimensions(period, snap, macro)
     overall = _overall_state(dims, period)
-    views, anomalies, _ = overview_service._theme_views(period)
-    div = overview_service.get_divergences(period, limit=20)
+    views, anomalies, _ = overview_service._theme_views(period, as_of)
+    div = overview_service.get_divergences(period, as_of, limit=20)
     # 数据质量统计
     insts = v2_service.all_instruments()
     with_data = sum(1 for i in insts if (snap.get(i["instrument_id"], {}).get("bars_count") or 0) > 0)
     missing = len(insts) - with_data
     proxies = sum(1 for i in insts if ("代理" in (i.get("notes") or "")) or i.get("indicator_type") == "volatility")
     dims_avail = sum(1 for d in dims.values() if d.get("status") not in ("unavailable", "pending", "error"))
-    mkt, inst_d, macro_d = _latest_dates()
+    mkt, inst_d, macro_d = _latest_dates(as_of)
     obs_date = max([d for d in (mkt, inst_d) if d] or [""])
     return {
-        "period": period, "filters_meta": _filters_meta(),
+        "period": period, "as_of": as_of or None, "filters_meta": _filters_meta(),
         "summary": {
             "overall": overall,
             "observation_date": obs_date,
@@ -456,10 +461,11 @@ def get_overview(period: str = "1W") -> dict:
 # ---------------- 模块三：资产 Treemap ----------------
 
 def get_treemap(period: str = "1W", region: str | None = None, class_id: str | None = None,
-                indicator_type: str | None = None, data_status: str | None = None) -> dict:
+                indicator_type: str | None = None, data_status: str | None = None,
+                as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    snap = v2_service.instrument_snapshot()
+    snap = v2_service.instrument_snapshot(as_of)
     classes = [c for c in v2_service.asset_classes() if c["level"] == 1]
     if class_id and class_id not in ("all", "全部"):
         classes = [c for c in classes if c["asset_class_id"] == class_id]
@@ -522,7 +528,7 @@ def get_treemap(period: str = "1W", region: str | None = None, class_id: str | N
         })
     out_classes.sort(key=lambda x: (-(x["value"]), x["id"]))
     return {
-        "period": period, "filters": {"region": region or "全部", "class_id": class_id or "全部",
+        "period": period, "as_of": as_of or None, "filters": {"region": region or "全部", "class_id": class_id or "全部",
                                       "indicator_type": indicator_type or "全部", "data_status": data_status or "all"},
         "classes": out_classes,
         "totals": {"classes": len(out_classes), "instruments": total, "valid": valid, "missing_or_insufficient": total - valid,
@@ -546,10 +552,10 @@ REGION_FOCUS = [
 ]
 
 
-def get_regions(period: str = "1W", region: str | None = None) -> dict:
+def get_regions(period: str = "1W", region: str | None = None, as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    snap = v2_service.instrument_snapshot()
+    snap = v2_service.instrument_snapshot(as_of)
     groups: dict[str, list[dict]] = {}
     for inst in v2_service.radar_instruments():
         if inst["asset_class_id"] != "A01" or inst.get("indicator_type") != "price":
@@ -604,7 +610,7 @@ def get_regions(period: str = "1W", region: str | None = None) -> dict:
     strongest = valid[0] if valid else None
     weakest = valid[-1] if valid else None
     return {
-        "period": period, "focus_region": focus, "regions": rows,
+        "period": period, "as_of": as_of or None, "focus_region": focus, "regions": rows,
         "strongest": {"region": strongest["region"], "value": strongest["value"], "value_text": strongest["value_text"]} if strongest else None,
         "weakest": {"region": weakest["region"], "value": weakest["value"], "value_text": weakest["value_text"]} if weakest else None,
         "spread": round(strongest["value"] - weakest["value"], 2) if strongest and weakest and strongest["region"] != weakest["region"] else None,
@@ -616,10 +622,10 @@ def get_regions(period: str = "1W", region: str | None = None) -> dict:
 
 # ---------------- 模块五：31 个产业主题热力 ----------------
 
-def get_industry_map(period: str = "1W", theme: str | None = None) -> dict:
+def get_industry_map(period: str = "1W", theme: str | None = None, as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    views, anomalies, _ = overview_service._theme_views(period)
+    views, anomalies, _ = overview_service._theme_views(period, as_of)
     focus = theme if theme and theme not in ("all", "全部") else None
     themes = []
     for v in views:
@@ -649,7 +655,7 @@ def get_industry_map(period: str = "1W", theme: str | None = None) -> dict:
     up_n = sum(1 for t in themes if t["value"] is not None and t["value"] > 0)
     down_n = sum(1 for t in themes if t["value"] is not None and t["value"] < 0)
     return {
-        "period": period, "focus_theme": focus, "themes": themes,
+        "period": period, "as_of": as_of or None, "focus_theme": focus, "themes": themes,
         "summary": {"total": len(themes), "valid": sum(1 for t in themes if t["has_data"]),
                     "up": up_n, "down": down_n, "flags": sum(1 for t in themes if t["breadth_flag"])},
         "legend": {
@@ -695,10 +701,10 @@ def _breadth_group(gid, name, obs: list[dict], denom_note: str) -> dict:
     }
 
 
-def get_breadth(period: str = "1W", region: str | None = None) -> dict:
+def get_breadth(period: str = "1W", region: str | None = None, as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    snap = v2_service.instrument_snapshot()
+    snap = v2_service.instrument_snapshot(as_of)
     # 1 全球股票 ETF
     eq_obs = []
     for inst in v2_service.radar_instruments():
@@ -722,7 +728,7 @@ def get_breadth(period: str = "1W", region: str | None = None) -> dict:
                          "value_text": p.get("raw_text"), "last_date": s.get("last_date"),
                          "detail_url": f"/asset-radar/instruments/{inst['instrument_id']}"})
     # 3 产业主题核心产品
-    products, ind_map, theme_map, mode = market_service.get_maps()
+    products, ind_map, theme_map, mode = market_service.get_maps(as_of)
     tname = {t["theme_id"]: t["theme_name"] for t in db.query("SELECT theme_id, theme_name FROM theme WHERE theme_level=1")}
     core_obs = []
     for p in products:
@@ -735,7 +741,7 @@ def get_breadth(period: str = "1W", region: str | None = None) -> dict:
                          "last_date": (market_service.latest_bar(p) or {}).get("date"),
                          "detail_url": f"/products/{p['product_id']}"})
     # 4 区域代表资产（按区域平均）
-    reg = get_regions(period)
+    reg = get_regions(period, as_of=as_of)
     region_obs = []
     for r in reg["regions"]:
         if not r["has_data"]:
@@ -753,5 +759,5 @@ def get_breadth(period: str = "1W", region: str | None = None) -> dict:
         _breadth_group("regions", "全球区域代表资产（区域等权）", region_obs,
                        "分母=有有效数据的区域代表 ETF 组合；每个区域先按成员 ETF 平均，避免区域资产数量不同造成偏差"),
     ]
-    return {"period": period, "groups": groups, "note": "平均涨跌幅与上涨广度必须同时看；均价为正但上涨家数少提示“上涨集中”，均价为负但上涨家数多提示“下跌集中或权重拖累”。",
+    return {"period": period, "as_of": as_of or None, "groups": groups, "note": "平均涨跌幅与上涨广度必须同时看；均价为正但上涨家数少提示“上涨集中”，均价为负但上涨家数多提示“下跌集中或权重拖累”。",
             "method_version": METHOD_VERSION}

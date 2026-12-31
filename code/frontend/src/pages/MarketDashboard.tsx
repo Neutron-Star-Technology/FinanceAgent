@@ -8,6 +8,7 @@ import DivergenceCenter from '../components/dashboard/DivergenceCenter'
 import IndustryHeatmap from '../components/dashboard/IndustryHeatmap'
 import LayeredNetwork from '../components/dashboard/LayeredNetwork'
 import RegionMap from '../components/dashboard/RegionMap'
+import ReplayBar from '../components/ReplayBar'
 import { useDataRefresh } from '../store/refresh'
 import { useSettings } from '../store/settings'
 
@@ -67,12 +68,15 @@ export default function MarketDashboard() {
   const theme = sp.get('theme') || ''
   const indicatorType = sp.get('itype') || ''
   const dataStatus = sp.get('dstatus') || 'all'
+  const asOf = sp.get('as_of') || ''
+  const asOfParam = asOf ? `&as_of=${encodeURIComponent(asOf)}` : ''
   const hasFilter = !!(region || classId || theme || indicatorType || dataStatus !== 'all')
 
   const setFilters = (patch: Record<string, string>) => {
-    const cur: Record<string, string> = { period, region, class: classId, theme, itype: indicatorType, dstatus: dataStatus, ...patch }
+    const cur: Record<string, string> = { period, region, class: classId, theme, itype: indicatorType, dstatus: dataStatus, as_of: asOf, ...patch }
     const q = new URLSearchParams()
     if (cur.period && cur.period !== '1W') q.set('period', cur.period)
+    if (cur.as_of) q.set('as_of', cur.as_of)
     if (cur.region) q.set('region', cur.region)
     if (cur.class) q.set('class', cur.class)
     if (cur.theme) q.set('theme', cur.theme)
@@ -82,9 +86,11 @@ export default function MarketDashboard() {
     try { sessionStorage.setItem(QUERY_KEY, qs) } catch { /* ignore */ }
     setSp(new URLSearchParams(qs), { replace: true })
   }
+  const setAsOf = (v: string | null) => setFilters({ as_of: v || '' })
   const clearFilters = () => {
     const q = new URLSearchParams()
     if (period !== '1W') q.set('period', period)
+    if (asOf) q.set('as_of', asOf)
     const qs = q.toString()
     try { sessionStorage.setItem(QUERY_KEY, qs) } catch { /* ignore */ }
     setSp(new URLSearchParams(qs), { replace: true })
@@ -110,7 +116,7 @@ export default function MarketDashboard() {
     try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY)) } catch { /* ignore */ }
   }, [])
 
-  const overview = useModule<any>(`/api/dashboard/overview?period=${period}`)
+  const overview = useModule<any>(`/api/dashboard/overview?period=${period}${asOfParam}`)
   const meta = overview.data?.filters_meta || { periods: PERIODS, themes: [], asset_classes: [], regions: [], indicator_types: [], data_statuses: [] }
 
   const scrollRestored = useRef(false)
@@ -137,31 +143,35 @@ export default function MarketDashboard() {
     if (classId) q.set('class_id', classId)
     if (indicatorType) q.set('indicator_type', indicatorType)
     if (dataStatus && dataStatus !== 'all') q.set('data_status', dataStatus)
+    if (asOf) q.set('as_of', asOf)
     return q.toString()
-  }, [period, region, classId, indicatorType, dataStatus])
+  }, [period, region, classId, indicatorType, dataStatus, asOf])
   const treemap = useModule<any>(`/api/dashboard/treemap?${treemapQ}`)
   const regionQ = useMemo(() => {
     const q = new URLSearchParams({ period })
     if (region) q.set('region', region)
+    if (asOf) q.set('as_of', asOf)
     return q.toString()
-  }, [period, region])
+  }, [period, region, asOf])
   const regions = useModule<any>(`/api/dashboard/regions?${regionQ}`)
   const industryQ = useMemo(() => {
     const q = new URLSearchParams({ period })
     if (theme) q.set('theme', theme)
+    if (asOf) q.set('as_of', asOf)
     return q.toString()
-  }, [period, theme])
+  }, [period, theme, asOf])
   const industry = useModule<any>(`/api/dashboard/industry-map?${industryQ}`)
   const divQ = useMemo(() => {
     const q = new URLSearchParams({ period })
     if (theme) q.set('theme', theme)
     if (region) q.set('region', region)
+    if (asOf) q.set('as_of', asOf)
     return q.toString()
-  }, [period, theme, region])
+  }, [period, theme, region, asOf])
   const divergences = useModule<any>(`/api/dashboard/divergences?${divQ}`)
-  const breadthQ = region ? `period=${period}&region=${encodeURIComponent(region)}` : `period=${period}`
+  const breadthQ = (region ? `period=${period}&region=${encodeURIComponent(region)}` : `period=${period}`) + asOfParam
   const breadth = useModule<any>(`/api/dashboard/breadth?${breadthQ}`)
-  const liquidity = useModule<any>(`/api/liquidity/radar?period=${period === '6M' || period === '1Y' ? '3M' : period}`)
+  const liquidity = useModule<any>(`/api/liquidity/radar?period=${period === '6M' || period === '1Y' ? '3M' : period}${asOfParam}`)
 
   const summary = overview.data?.summary
   const overall = summary?.overall
@@ -191,6 +201,7 @@ export default function MarketDashboard() {
 
   return (
     <div className="mx-auto max-w-[1680px] px-3 py-3">
+      <ReplayBar asOf={asOf || null} onChange={setAsOf} />
       {/* 顶部标题与统一筛选 */}
       <div className="card mb-3 p-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -268,7 +279,7 @@ export default function MarketDashboard() {
           <div className="border-b p-4" style={{ borderColor: style.border, backgroundColor: style.bg }}>
             <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
               <div className="min-w-[260px] flex-1">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">整体市场状态 · 观察周期 {period} · 规则化可解释（{overall.rule_version}）</div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">整体市场状态 · 观察周期 {period} · 规则化可解释（第1版规则）</div>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   <span className="text-2xl font-extrabold md:text-3xl" style={{ color: style.text }}>{overall.label}</span>
                   <span className="rounded-full border bg-white/80 px-2 py-0.5 text-[11px] font-mono text-slate-600">
@@ -392,7 +403,7 @@ export default function MarketDashboard() {
       {/* 模块六：分层关联网络 */}
       <Deferred minHeight={420}>
         <div id="sec-network" className="mb-3">
-          <LayeredNetwork period={period} theme={theme} classId={classId} region={region} colorUp={colorUp} colorDown={colorDown} redUp={redUp} />
+          <LayeredNetwork period={period} theme={theme} classId={classId} region={region} colorUp={colorUp} colorDown={colorDown} redUp={redUp} asOf={asOf} />
         </div>
       </Deferred>
 
@@ -409,7 +420,7 @@ export default function MarketDashboard() {
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-bold text-slate-800">资金流动性代理</h2>
             <span className="badge border border-amber-300 bg-amber-50 text-amber-800">不是真实资金净流入</span>
-            <Link to="/asset-radar" className="ml-auto text-xs text-blue-600 hover:underline">打开流动性观察 →</Link>
+            <Link to="/liquidity" className="ml-auto text-xs text-blue-600 hover:underline">打开全球流动性环境 →</Link>
           </div>
           {liquidity.error ? (
             <div className="mt-2 text-xs text-red-600">流动性观察加载失败：{liquidity.error}</div>
@@ -440,7 +451,7 @@ export default function MarketDashboard() {
               <span>产业：{summary.industry_latest_date}</span>
               <span>资产：{summary.asset_latest_date}</span>
               <span>宏观最近报告日：{summary.macro_latest_report_date}</span>
-              <span>方法版本：{overview.data?.notes?.method_version} / {overview.data?.notes?.score_version}</span>
+              <span>方法口径：市场状态规则与资产评分均为第1版</span>
             </>
           )}
         </div>
@@ -450,10 +461,10 @@ export default function MarketDashboard() {
         <div><b>资金流：</b>{overview.data?.notes?.flow_note} <b>关联关系：</b>结构性关系为人工维护假设，统计相关为历史日收益计算，二者均不代表因果。</div>
         <div className="mt-1 flex flex-wrap gap-3">
           <Link to="/" className="text-blue-600 hover:underline">市场结论</Link>
-          <Link to="/asset-radar" className="text-blue-600 hover:underline">资金流动性</Link>
+          <Link to="/fund-flows" className="text-blue-600 hover:underline">资金流动性</Link>
           <Link to="/industry" className="text-blue-600 hover:underline">产业雷达</Link>
           <Link to="/network" className="text-blue-600 hover:underline">关联观察</Link>
-          <span>接口：/api/dashboard/overview · treemap · regions · industry-map · network · divergences · breadth · /api/liquidity/radar</span>
+          <span>页面数据：市场态势驾驶舱各模块 · 资金流向与配置请见“资金流动性”页签</span>
         </div>
       </div>
       {dataVersion < 0 && <span />}

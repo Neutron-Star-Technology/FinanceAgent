@@ -95,6 +95,14 @@ def run_sync(trigger: str = "manual") -> None:
             review_summary = _rv.sync_review_indices()
         except Exception as e:  # noqa: BLE001
             _state["last_error"] = f"review: {str(e)[:160]}"
+        fund_summary = None
+        try:
+            from . import fund_flow_service as _ff
+            _state["current"] = "fund_flow"
+            fund_summary = _ff.sync_fund_data(
+                trigger=trigger, progress_cb=lambda c: _state.__setitem__("current", c))
+        except Exception as e:  # noqa: BLE001
+            _state["last_error"] = f"fund_flow: {str(e)[:160]}"
         try:
             from . import market_service as _ms
             _ms.clear_asof_cache()
@@ -107,6 +115,10 @@ def run_sync(trigger: str = "manual") -> None:
                     f" macro ok={v2_summary.get('macro_ok')} failed={v2_summary.get('macro_failed')}")
         if review_summary:
             msg += f" | review indices ok={review_summary.get('ok')} failed={review_summary.get('failed')} latest={review_summary.get('latest_trade_date')}"
+        if fund_summary and not fund_summary.get("skipped"):
+            msg += (f" | fund sse={fund_summary.get('sse_rows')} szse={fund_summary.get('szse_rows')}"
+                    f" nav={fund_summary.get('nav_rows')} aum={fund_summary.get('aum_rows')}"
+                    f" flow={fund_summary.get('flow_rows')}")
         if failed_msgs:
             msg += " | " + " || ".join(failed_msgs[:8])
         db.execute(

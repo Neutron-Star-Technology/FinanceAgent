@@ -112,7 +112,7 @@ export default function AssetTreemap({ data, loading, error, redUp, colorUp, col
   return (
     <div className="card p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-sm font-bold text-slate-800">资产价格强弱地图（Treemap）</h2>
+        <h2 className="text-sm font-bold text-slate-800">资产价格强弱地图</h2>
         <span className="badge border border-slate-200 bg-slate-50 text-slate-600">标准化评分着色</span>
         <span className="text-[11px] text-slate-500">面积=已配置标的数量（不代表市值/权重）· 点击大类色块展开子标的，点击标的进入原资产详情页</span>
         <div className="ml-auto flex items-center gap-2 text-xs">
@@ -163,7 +163,7 @@ export default function AssetTreemap({ data, loading, error, redUp, colorUp, col
       )}
 
       <div className="mt-1 grid gap-1.5 text-[10.5px] leading-relaxed text-slate-500 md:grid-cols-2">
-        <div>评分口径：{data?.legend?.score || '原始变化相对自身近 250 期同口径波动 Z 分数映射 tanh(Z/2)×100；收益率上行按反向评分；样本不足留空'}（版本 {data?.method_version || 'score_v1'}）</div>
+        <div>评分口径：{data?.legend?.score || '原始变化相对自身近 250 期同口径波动 Z 分数映射 tanh(Z/2)×100；收益率上行按反向评分；样本不足留空'}（评分口径第1版）</div>
         <div>原始单位保留：利率类为 bp（收益率变动）、商品/ETF 为 %；详见悬停与资产详情，不混算原始值。</div>
       </div>
 

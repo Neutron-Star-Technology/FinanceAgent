@@ -218,12 +218,12 @@ def _avg(vals: list[float]) -> float | None:
     return round(sum(vals) / len(vals), 2) if vals else None
 
 
-def get_overview(period: str = "1W") -> dict:
+def get_overview(period: str = "1W", as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    snap = v2_service.instrument_snapshot()
-    views, anomalies, _ = _theme_views(period)
-    macro = v2_service.get_macro_overview(None, period)
+    snap = v2_service.instrument_snapshot(as_of)
+    views, anomalies, _ = _theme_views(period, as_of)
+    macro = v2_service.get_macro_overview(None, period, as_of)
     macro_ind: dict[str, dict] = {}
     for d in macro["domains"]:
         for ind in d["indicators"]:
@@ -445,12 +445,18 @@ def get_overview(period: str = "1W") -> dict:
                    "value_text": v["value_text"], "status": v["status"],
                    "detail_url": f"/themes/{v['id']}"} for v in valid_themes]
 
-    div = get_divergences(period, limit=8)
-    latest_mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
-    latest_inst = (db.query_one("SELECT MAX(date) AS m FROM instrument_observation") or {}).get("m") or ""
-    latest_macro = (db.query_one("SELECT MAX(report_date) AS m FROM macro_observation") or {}).get("m") or ""
+    div = get_divergences(period, as_of, limit=8)
+    if as_of:
+        latest_mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d' AND timestamp<=?", (as_of,)) or {}).get("m") or ""
+        latest_inst = (db.query_one("SELECT MAX(date) AS m FROM instrument_observation WHERE date<=?", (as_of,)) or {}).get("m") or ""
+        latest_macro = (db.query_one("SELECT MAX(report_date) AS m FROM macro_observation WHERE report_date<=?", (as_of,)) or {}).get("m") or ""
+    else:
+        latest_mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
+        latest_inst = (db.query_one("SELECT MAX(date) AS m FROM instrument_observation") or {}).get("m") or ""
+        latest_macro = (db.query_one("SELECT MAX(report_date) AS m FROM macro_observation") or {}).get("m") or ""
     return {
-        "period": period, "mode": "simulated" if market_service.is_sim() else "real",
+        "period": period, "as_of": as_of or None, "replay": bool(as_of),
+        "mode": "simulated" if market_service.is_sim() else "real",
         "status_cards": cards,
         "radar_previews": {"assets": asset_preview, "industry": theme_preview, "macro": macro_preview},
         "strong_weak": {

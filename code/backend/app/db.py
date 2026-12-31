@@ -300,6 +300,65 @@ CREATE TABLE IF NOT EXISTS review_jobs (
   status      TEXT,
   message     TEXT DEFAULT ''
 );
+
+-- ===== V2.1 全球资金流向：基金实体 / 份额 / 净值 / 规模代理 / 申赎估算 =====
+CREATE TABLE IF NOT EXISTS fund_entity (
+  entity_id     TEXT PRIMARY KEY,
+  code          TEXT NOT NULL,
+  name          TEXT NOT NULL,
+  exchange      TEXT NOT NULL,
+  region        TEXT NOT NULL DEFAULT '中国',
+  asset_type    TEXT NOT NULL,
+  theme_id      TEXT,
+  currency      TEXT DEFAULT 'CNY',
+  shares_unit   TEXT DEFAULT '万份',
+  active        INTEGER NOT NULL DEFAULT 1,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  notes         TEXT DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS fund_share_obs (
+  entity_id    TEXT NOT NULL,
+  trade_date   TEXT NOT NULL,
+  shares_wan   REAL,
+  source_id    TEXT,
+  data_status  TEXT DEFAULT 'delayed',
+  collected_at TEXT DEFAULT '',
+  PRIMARY KEY (entity_id, trade_date)
+);
+CREATE INDEX IF NOT EXISTS idx_fund_share_date ON fund_share_obs(trade_date);
+
+CREATE TABLE IF NOT EXISTS fund_nav_obs (
+  entity_id TEXT NOT NULL,
+  trade_date TEXT NOT NULL,
+  nav       REAL,
+  nav_kind  TEXT DEFAULT 'close_proxy',
+  source_id TEXT,
+  PRIMARY KEY (entity_id, trade_date)
+);
+
+CREATE TABLE IF NOT EXISTS fund_aum_obs (
+  entity_id  TEXT NOT NULL,
+  period_end TEXT NOT NULL,
+  aum_yi     REAL,
+  source_id  TEXT,
+  note       TEXT DEFAULT '',
+  PRIMARY KEY (entity_id, period_end)
+);
+
+CREATE TABLE IF NOT EXISTS fund_flow_obs (
+  entity_id         TEXT NOT NULL,
+  trade_date        TEXT NOT NULL,
+  shares_change_wan REAL,
+  nav_used          REAL,
+  net_flow_yi       REAL,
+  grade             TEXT DEFAULT 'B',
+  method            TEXT DEFAULT '',
+  source_id         TEXT,
+  computed_at       TEXT DEFAULT '',
+  PRIMARY KEY (entity_id, trade_date)
+);
+CREATE INDEX IF NOT EXISTS idx_fund_flow_date ON fund_flow_obs(trade_date);
 """
 
 
@@ -405,6 +464,7 @@ def seed_if_empty(force: bool = False) -> bool:
     if has_data and has_data["n"] > 0 and not force:
         _seed_v2()
         _ensure_defaults()
+        _seed_fund()
         return False
 
     themes = json.loads((config.SEED_DIR / "themes.json").read_text(encoding="utf-8"))
@@ -486,7 +546,26 @@ def seed_if_empty(force: bool = False) -> bool:
                  c.get("output_dir", "runtime/exports"), int(c.get("enabled", True)), "2026-12-18"))
     _seed_v2()
     _ensure_defaults()
+    _seed_fund()
     return True
+
+
+def _seed_fund() -> None:
+    """幂等导入 V2.1 基金观察池（ETF份额/申赎估算），不触碰已累积的份额与行情数据。"""
+    path = config.SEED_DIR / "fund_entities.json"
+    if not path.exists():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    with connect() as conn:
+        conn.executemany(
+            "INSERT OR REPLACE INTO fund_entity(entity_id, code, name, exchange, region, asset_type, "
+            "theme_id, currency, shares_unit, active, display_order, notes) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            [(e["entity_id"], e["code"], e["name"], e["exchange"], e.get("region", "中国"),
+              e["asset_type"], e.get("theme_id"), e.get("currency", "CNY"),
+              e.get("shares_unit", "万份"), int(e.get("active", 1)),
+              int(e.get("display_order", 0)), e.get("notes", ""))
+             for e in data.get("entities", [])])
 
 
 def _seed_v2() -> None:

@@ -10,5 +10,6 @@ router = APIRouter(prefix="/api/overview", tags=["overview"])
 
 
 @router.get("")
-def overview(period: str = "1W"):
-    return ok(overview_service.get_overview(period), metadata={"period": period})
+def overview(period: str = "1W", as_of: str | None = None):
+    return ok(overview_service.get_overview(period, as_of or None),
+              metadata={"period": period, "as_of": as_of or None})

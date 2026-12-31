@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { apiGet } from '../api/client'
+import ReplayBar from '../components/ReplayBar'
 import EChart from '../components/EChart'
 import PeriodChangesChart from '../components/PeriodChangesChart'
 import { useSettings } from '../store/settings'
@@ -15,6 +16,12 @@ export default function ThemeDetail() {
   const navigate = useNavigate()
   const [sp, setSp] = useSearchParams()
   const period = sp.get('period') || '1W'
+  const asOf = sp.get('as_of') || ''
+  const setAsOf = (v: string | null) => {
+    const next = new URLSearchParams(sp)
+    if (v) next.set('as_of', v); else next.delete('as_of')
+    setSp(next, { replace: true })
+  }
   const { settings } = useSettings()
   const dataVersion = useDataRefresh((s) => s.version)
   const redUp = settings.color_scheme !== 'green_up'
@@ -30,14 +37,14 @@ export default function ThemeDetail() {
     let alive = true
     setLoading(true)
     setError(null)
-    apiGet(`/api/themes/${themeId}?period=${period}&timeframe=${timeframe}`)
+    apiGet(`/api/themes/${themeId}?period=${period}&timeframe=${timeframe}${asOf ? `&as_of=${encodeURIComponent(asOf)}` : ''}`)
       .then((d) => alive && setData(d))
       .catch((e) => alive && setError(e?.message || '加载失败'))
       .finally(() => alive && setLoading(false))
     return () => {
       alive = false
     }
-  }, [themeId, period, timeframe, settings.simulated_mode, dataVersion])
+  }, [themeId, period, timeframe, asOf, settings.simulated_mode, dataVersion])
 
   const indexOption = useMemo(() => {
     const idx = data?.theme_index || []
@@ -86,6 +93,7 @@ export default function ThemeDetail() {
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-4">
+      <ReplayBar asOf={asOf || null} onChange={setAsOf} />
       <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
         <Link to="/industry" className="hover:underline">← 返回产业雷达</Link>
         <span>/</span>

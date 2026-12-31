@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { apiGet } from '../api/client'
 import EChart from '../components/EChart'
+import ReplayBar from '../components/ReplayBar'
 import { useDataRefresh } from '../store/refresh'
 import { useSettings } from '../store/settings'
 import { signClass } from '../utils/radar'
@@ -17,6 +18,12 @@ export default function InstrumentDetail() {
   const [sp, setSp] = useSearchParams()
   const navigate = useNavigate()
   const period = sp.get('period') || '1W'
+  const asOf = sp.get('as_of') || ''
+  const setAsOf = (v: string | null) => {
+    const next = new URLSearchParams(sp)
+    if (v) next.set('as_of', v); else next.delete('as_of')
+    setSp(next, { replace: true })
+  }
   const { settings } = useSettings()
   const redUp = settings.color_scheme !== 'green_up'
   const dataVersion = useDataRefresh((s) => s.version)
@@ -26,11 +33,11 @@ export default function InstrumentDetail() {
   useEffect(() => {
     let alive = true
     setError(null)
-    apiGet(`/api/assets/instruments/${instrumentId}?period=${period}`)
+    apiGet(`/api/assets/instruments/${instrumentId}?period=${period}${asOf ? `&as_of=${encodeURIComponent(asOf)}` : ''}`)
       .then((x) => alive && setD(x))
       .catch((e: any) => alive && setError(e?.message || '加载失败'))
     return () => { alive = false }
-  }, [instrumentId, period, dataVersion])
+  }, [instrumentId, period, asOf, dataVersion])
 
   const chartOption = useMemo(() => {
     const series = d?.close_series || []
@@ -72,8 +79,9 @@ export default function InstrumentDetail() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-4">
+      <ReplayBar asOf={asOf || null} onChange={setAsOf} />
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <Link to="/asset-radar" className="hover:underline">← 返回资金流动性</Link>
+        <Link to="/liquidity" className="hover:underline">← 返回资金流动性</Link>
         <span>/</span>
         <span>{d.class_name}</span>
         {d.sub_name ? <><span>/</span><span>{d.sub_name}</span></> : null}
@@ -197,7 +205,7 @@ export default function InstrumentDetail() {
               {d.relations.map((r: any) => (
                 <Link
                   key={r.relation_id}
-                  to={r.other_type === 'theme' ? `/themes/${r.other_id}` : r.other_type === 'instrument' ? `/asset-radar/instruments/${r.other_id}` : '/asset-radar'}
+                  to={r.other_type === 'theme' ? `/themes/${r.other_id}` : r.other_type === 'instrument' ? `/asset-radar/instruments/${r.other_id}` : '/liquidity'}
                   className="flex items-center justify-between rounded-md border border-slate-100 px-2.5 py-1.5 text-xs hover:bg-slate-50"
                 >
                   <span className="text-slate-700">

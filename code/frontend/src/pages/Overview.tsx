@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiGet } from '../api/client'
+import ReplayBar from '../components/ReplayBar'
 import { useDataRefresh } from '../store/refresh'
 
 const PERIODS = ['1D', '1W', '1M', '3M', '6M', '1Y']
 
 export default function Overview() {
   const [period, setPeriod] = useState('1W')
+  const [asOf, setAsOf] = useState<string | null>(null)
   const [d, setD] = useState<any>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -15,7 +17,7 @@ export default function Overview() {
   const load = (useAi = true, force = false) => {
     setLoading(true)
     setError(null)
-    apiGet(`/api/overview/conclusion?period=${period}&use_ai=${useAi ? 'true' : 'false'}${force ? '&force=true' : ''}`)
+    apiGet(`/api/overview/conclusion?period=${period}&use_ai=${useAi ? 'true' : 'false'}${force ? '&force=true' : ''}${asOf ? `&as_of=${encodeURIComponent(asOf)}` : ''}`)
       .then(setD)
       .catch((e: any) => setError(e?.message || '加载结论失败'))
       .finally(() => setLoading(false))
@@ -24,7 +26,7 @@ export default function Overview() {
   useEffect(() => {
     load(true, false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [period, dataVersion])
+  }, [period, asOf, dataVersion])
 
   if (error) return <div className="mx-auto max-w-[980px] px-4 py-6"><div className="card p-6 text-sm text-red-600">加载失败：{error}</div></div>
   if (!d) return <div className="mx-auto max-w-[980px] px-4 py-6 text-sm text-slate-500">正在生成市场结论…</div>
@@ -38,6 +40,7 @@ export default function Overview() {
 
   return (
     <div className="mx-auto max-w-[980px] px-4 py-4">
+      <ReplayBar asOf={asOf} onChange={setAsOf} />
       <div className="card mb-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-lg font-extrabold text-slate-900">市场结论</h1>

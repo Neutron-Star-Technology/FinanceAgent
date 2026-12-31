@@ -439,20 +439,25 @@ REL_TYPE_LABELS = {
 }
 
 
-def get_instrument_detail(instrument_id: str, period: str = "1W") -> dict | None:
+def get_instrument_detail(instrument_id: str, period: str = "1W", as_of: str | None = None) -> dict | None:
     row = db.query_one("SELECT * FROM asset_instrument WHERE instrument_id=?", (instrument_id,))
     if not row:
         return None
     if period not in config.PERIOD_KEYS:
         period = "1W"
-    snap = instrument_snapshot()
+    snap = instrument_snapshot(as_of)
     inst = snap.get(instrument_id)
     if not inst:
         return None
     classes = {c["asset_class_id"]: c["name"] for c in asset_classes()}
-    bars = db.query(
-        "SELECT date, open, high, low, close, volume, source_id, data_status FROM instrument_observation "
-        "WHERE instrument_id=? ORDER BY date ASC", (instrument_id,))
+    if as_of:
+        bars = db.query(
+            "SELECT date, open, high, low, close, volume, source_id, data_status FROM instrument_observation "
+            "WHERE instrument_id=? AND date<=? ORDER BY date ASC", (instrument_id, as_of))
+    else:
+        bars = db.query(
+            "SELECT date, open, high, low, close, volume, source_id, data_status FROM instrument_observation "
+            "WHERE instrument_id=? ORDER BY date ASC", (instrument_id,))
     closes = [{"date": b["date"], "close": b["close"]} for b in bars if b.get("close") is not None]
     p = (inst.get("periods") or {}).get(period) or {}
     periods_list = []
@@ -545,7 +550,11 @@ FREQ_TEXT = FREQ_LABELS
 TYPE_TEXT = TYPE_LABELS
 
 
-def _macro_obs(indicator_id: str) -> list[dict]:
+def _macro_obs(indicator_id: str, as_of: str | None = None) -> list[dict]:
+    if as_of:
+        return db.query(
+            "SELECT * FROM macro_observation WHERE indicator_id=? AND report_date<=? ORDER BY report_date ASC",
+            (indicator_id, as_of))
     return db.query(
         "SELECT * FROM macro_observation WHERE indicator_id=? ORDER BY report_date ASC", (indicator_id,))
 
@@ -672,7 +681,7 @@ def _vixy_percentile(snap: dict) -> tuple[float | None, str]:
     return pct, level
 
 
-def get_macro_overview(region: str | None = None, period: str = "1W") -> dict:
+def get_macro_overview(region: str | None = None, period: str = "1W", as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
     domains = db.query("SELECT * FROM macro_domain WHERE enabled=1 ORDER BY display_order")
@@ -686,7 +695,7 @@ def get_macro_overview(region: str | None = None, period: str = "1W") -> dict:
         d_inds = [i for i in inds if i["macro_domain_id"] == did and (not region_eff or i.get("region") == region_eff)]
         views = []
         for ind in d_inds:
-            obs = _macro_obs(ind["indicator_id"])
+            obs = _macro_obs(ind["indicator_id"], as_of)
             v = _macro_view(ind, obs)
             views.append(v)
             if v["has_data"] and v["report_date"]:
@@ -707,7 +716,7 @@ def get_macro_overview(region: str | None = None, period: str = "1W") -> dict:
                              else ("公开数据源暂未接入该领域指标（不编造、不以代理替代）" if not views else "")),
         })
     events.sort(key=lambda x: (x["date"] or "", x["indicator_id"]), reverse=True)
-    snap = instrument_snapshot()
+    snap = instrument_snapshot(as_of)
     proxies = []
     for iid, role in [("risk_vixy", "市场波动代理（VIX 短期期货 ETF）"),
                       ("cr_us_hyg", "高收益信用债代理"), ("cr_us_lqd", "投资级信用债代理"),
@@ -736,6 +745,7 @@ def get_macro_overview(region: str | None = None, period: str = "1W") -> dict:
         "SELECT * FROM sync_log WHERE source_id='v2_sync' ORDER BY id DESC LIMIT 1")
     return {
         "period": period, "region": region_eff or "全部", "regions": regions,
+        "as_of": as_of or None,
         "domains": out_domains, "events": events[:14],
         "yield_curve": curve, "market_proxies": proxies,
         "risk_summary": {

@@ -7,7 +7,7 @@ import { useDataRefresh } from '../store/refresh'
 const subTabs = [
   { to: '/', label: '市场结论', match: (p: string) => p === '/' },
   { to: '/dashboard', label: '市场态势驾驶舱', match: (p: string) => p.startsWith('/dashboard') },
-  { to: '/asset-radar', label: '资金流动性', match: (p: string) => p.startsWith('/asset-radar') },
+  { to: '/fund-flows', label: '资金流动性', match: (p: string) => p.startsWith('/fund-flows') || p.startsWith('/fund-allocation') || p.startsWith('/liquidity') || p.startsWith('/asset-radar') },
   { to: '/industry', label: '产业雷达', match: (p: string) => p === '/industry' || p.startsWith('/themes/') || p.startsWith('/products/') },
   { to: '/network', label: '关联观察', match: (p: string) => p.startsWith('/network') },
   { to: '/review', label: '上证复盘', match: (p: string) => p.startsWith('/review') },

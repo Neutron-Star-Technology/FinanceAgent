@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import TopBar from './components/TopBar'
-import AssetRadar from './pages/AssetRadar'
 import Dashboard from './pages/Dashboard'
+import FundAllocation from './pages/FundAllocation'
+import FundFlows from './pages/FundFlows'
 import HistoryTrend from './pages/HistoryTrend'
 import InstrumentDetail from './pages/InstrumentDetail'
+import Liquidity from './pages/Liquidity'
 import MarketDashboard from './pages/MarketDashboard'
 import Network from './pages/Network'
 import Overview from './pages/Overview'
@@ -27,9 +29,12 @@ export default function App() {
         <Route path="/" element={<Overview />} />
         <Route path="/dashboard" element={<MarketDashboard />} />
         <Route path="/industry" element={<Dashboard />} />
-        <Route path="/asset-radar" element={<AssetRadar />} />
+        <Route path="/fund-flows" element={<FundFlows />} />
+        <Route path="/fund-allocation" element={<FundAllocation />} />
+        <Route path="/liquidity" element={<Liquidity />} />
+        <Route path="/asset-radar" element={<Navigate to="/liquidity" replace />} />
         <Route path="/asset-radar/instruments/:instrumentId" element={<InstrumentDetail />} />
-        <Route path="/macro" element={<Navigate to="/asset-radar" replace />} />
+        <Route path="/macro" element={<Navigate to="/liquidity" replace />} />
         <Route path="/network" element={<Network />} />
         <Route path="/themes" element={<ThemesAdmin />} />
         <Route path="/themes/:themeId" element={<ThemeDetail />} />

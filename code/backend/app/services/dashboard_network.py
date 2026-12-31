@@ -54,13 +54,18 @@ def _sem_from_macro(v: dict):
     return (1 if ch > 0 else -1), ("较上期上升" if ch > 0 else "较上期回落"), 0.6
 
 
-def _spark_instruments(snap: dict, ids: list[str]) -> dict:
+def _spark_instruments(snap: dict, ids: list[str], as_of: str | None = None) -> dict:
     if not ids:
         return {}
     marks = ",".join("?" for _ in ids)
-    rows = db.query(
-        f"SELECT instrument_id, date, close FROM instrument_observation WHERE instrument_id IN ({marks}) "
-        "ORDER BY instrument_id, date ASC", tuple(ids))
+    if as_of:
+        rows = db.query(
+            f"SELECT instrument_id, date, close FROM instrument_observation WHERE instrument_id IN ({marks}) "
+            "AND date<=? ORDER BY instrument_id, date ASC", tuple(ids) + (as_of,))
+    else:
+        rows = db.query(
+            f"SELECT instrument_id, date, close FROM instrument_observation WHERE instrument_id IN ({marks}) "
+            "ORDER BY instrument_id, date ASC", tuple(ids))
     out: dict[str, list] = {}
     for r in rows:
         if r.get("close") is None:
@@ -202,21 +207,26 @@ def _edge_state(a: dict, b: dict, expected_sign: int = 1) -> tuple[str, str]:
 
 def get_layered_network(period: str = "1W", theme: str | None = None, class_id: str | None = None,
                         region: str | None = None, relation_type: str | None = None,
-                        min_strength: float = 0.0) -> dict:
+                        min_strength: float = 0.0, as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
     try:
         min_strength = max(0.0, min(1.0, float(min_strength)))
     except Exception:  # noqa: BLE001
         min_strength = 0.0
-    snap = v2_service.instrument_snapshot()
-    views, _, _ = overview_service._theme_views(period)
+    snap = v2_service.instrument_snapshot(as_of)
+    views, _, _ = overview_service._theme_views(period, as_of)
     theme_views = {v["id"]: v for v in views}
-    macro = v2_service.get_macro_overview(None, period)
+    macro = v2_service.get_macro_overview(None, period, as_of)
     macro_views = {ind["indicator_id"]: ind for d in macro["domains"] for ind in d["indicators"]}
     inst_ids = [iid for t, iid in MACRO_KEYS + ASSET_KEYS if t == "instrument"]
-    spark_inst = _spark_instruments(snap, inst_ids)
-    nodes = _build_nodes(period, snap, theme_views, macro_views, {}, spark_inst)
+    spark_inst = _spark_instruments(snap, inst_ids, as_of)
+    nodes = _build_nodes(period, snap, theme_views, macro_views,
+                         {"maps": market_service.get_maps(as_of)}, spark_inst)
+    if as_of:
+        for _n in nodes.values():
+            _sp = _n.get("sparkline") or []
+            _n["sparkline"] = [x for x in _sp if not (isinstance(x.get("date"), str) and len(x.get("date")) == 10 and x["date"] > as_of)]
     keys = set(nodes.keys())
 
     # 聚焦命中：筛选主题/资产大类/地区
@@ -253,7 +263,7 @@ def get_layered_network(period: str = "1W", theme: str | None = None, class_id: 
 
     series_cache: dict = {}
     try:
-        series_cache = network_service.build_return_series()
+        series_cache = network_service.build_return_series(as_of)
     except Exception:  # noqa: BLE001
         series_cache = {}
 
@@ -385,7 +395,7 @@ def get_layered_network(period: str = "1W", theme: str | None = None, class_id: 
     for n in node_list:
         type_counts[n["layer"]] = type_counts.get(n["layer"], 0) + 1
     return {
-        "period": period, "nodes": node_list, "edges": edges,
+        "period": period, "as_of": as_of or None, "nodes": node_list, "edges": edges,
         "layer_defs": [
             {"id": "A", "name": LAYER_LABELS["A"], "desc": "利率与收益率曲线、美元、流动性、通胀、增长/PMI、波动率与风险情绪（含低频宏观，标注统计期）"},
             {"id": "B", "name": LAYER_LABELS["B"], "desc": "国债收益率、股票 ETF、信用债、外汇、贵金属、能源、工业金属、加密资产"},
@@ -488,24 +498,28 @@ def _short_term_div(entities: list[dict], snap: dict, maps_cache: dict, rules: d
             (b1 * b3 < 0 and abs(b1) >= rev and abs(b3) >= rev))
 
 
-def get_divergence_center(period: str = "1W", theme: str | None = None, region: str | None = None) -> dict:
+def get_divergence_center(period: str = "1W", theme: str | None = None, region: str | None = None,
+                          as_of: str | None = None) -> dict:
     if period not in config.PERIOD_KEYS:
         period = "1W"
     rules = indicator_service.load_rules()
     abn = float(rules.get("abnormal_abs_z", 2.5))
-    snap = v2_service.instrument_snapshot()
-    views, anomalies, _ = overview_service._theme_views(period)
+    snap = v2_service.instrument_snapshot(as_of)
+    views, anomalies, _ = overview_service._theme_views(period, as_of)
     theme_name = {v["id"]: v["name"] for v in views}
-    div = overview_service.get_divergences(period, limit=24)
+    div = overview_service.get_divergences(period, as_of, limit=24)
     series_cache = {}
     try:
-        series_cache = network_service.build_return_series()
+        series_cache = network_service.build_return_series(as_of)
     except Exception:  # noqa: BLE001
         series_cache = {}
     theme_f = theme if theme and theme not in ("all", "全部") else None
     region_f = region if region and region not in ("all", "全部") else None
-    maps_cache: dict = {}
-    latest_mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
+    maps_cache: dict = {"maps": market_service.get_maps(as_of)}
+    if as_of:
+        latest_mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d' AND timestamp<=?", (as_of,)) or {}).get("m") or as_of
+    else:
+        latest_mkt = (db.query_one("SELECT MAX(timestamp) AS m FROM market_data WHERE period='1d'") or {}).get("m") or ""
 
     def keep(entities: list[dict], text: str = "") -> bool:
         if theme_f:
@@ -585,7 +599,7 @@ def get_divergence_center(period: str = "1W", theme: str | None = None, region: 
     rank = {"high": 0, "medium": 1, "info": 2}
     events.sort(key=lambda x: (rank.get(x["level_key"], 9), 0 if x["source"] == "divergence" else 1, x["id"]))
     return {
-        "period": period, "events": events, "total": len(events),
+        "period": period, "as_of": as_of or None, "events": events, "total": len(events),
         "counts": {"high": sum(1 for x in events if x["level_key"] == "high"),
                    "medium": sum(1 for x in events if x["level_key"] == "medium"),
                    "info": sum(1 for x in events if x["level_key"] == "info"),

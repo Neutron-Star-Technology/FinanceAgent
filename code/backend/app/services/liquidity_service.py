@@ -11,12 +11,12 @@ DISCLAIMER = "流动性代理，不是真实资金净流入。成交活跃、货
 PERIODS = ("1D", "1W", "1M", "3M")
 
 
-def _bars(instrument_id: str) -> list[dict]:
-    return v2_service._obs_bars().get(instrument_id) or []
+def _bars(instrument_id: str, as_of: str | None = None) -> list[dict]:
+    return v2_service._obs_bars(as_of).get(instrument_id) or []
 
 
-def _volume_change(instrument_id: str, period: str) -> dict:
-    bars = [b for b in _bars(instrument_id) if b.get("volume") not in (None, 0)]
+def _volume_change(instrument_id: str, period: str, as_of: str | None = None) -> dict:
+    bars = [b for b in _bars(instrument_id, as_of) if b.get("volume") not in (None, 0)]
     look = config.PERIOD_LOOKBACK.get(period, 5)
     if len(bars) < look + 20:
         return {"value": None, "status": "unavailable", "reason": "成交量样本不足",
@@ -34,8 +34,8 @@ def _volume_change(instrument_id: str, period: str) -> dict:
     }
 
 
-def _price_or_yield_change(instrument_id: str, period: str, kind: str) -> dict:
-    snap = v2_service.instrument_snapshot().get(instrument_id) or {}
+def _price_or_yield_change(instrument_id: str, period: str, kind: str, as_of: str | None = None) -> dict:
+    snap = v2_service.instrument_snapshot(as_of).get(instrument_id) or {}
     p = (snap.get("periods") or {}).get(period) or {}
     raw = p.get("raw_change")
     return {
@@ -47,8 +47,8 @@ def _price_or_yield_change(instrument_id: str, period: str, kind: str) -> dict:
     }
 
 
-def _macro_latest(indicator_id: str) -> dict:
-    rows = v2_service._macro_obs(indicator_id)
+def _macro_latest(indicator_id: str, as_of: str | None = None) -> dict:
+    rows = v2_service._macro_obs(indicator_id, as_of)
     ind = db.query_one("SELECT unit FROM macro_indicator WHERE indicator_id=?", (indicator_id,)) or {}
     unit = ind.get("unit") or "%"
     if not rows:
@@ -121,57 +121,57 @@ def _scope_state(metrics: list[dict]) -> dict:
     return {"state": state, "state_label": label, "score": score, "valid_count": len(usable)}
 
 
-def get_liquidity_radar(period: str = "1W") -> dict:
+def get_liquidity_radar(period: str = "1W", as_of: str | None = None) -> dict:
     if period not in PERIODS:
         period = "1W"
     cn_metrics = [
-        _metric("cn_m1", "中国 M1 同比", "cn", "money", _macro_latest("cn_m1"),
+        _metric("cn_m1", "中国 M1 同比", "cn", "money", _macro_latest("cn_m1", as_of),
                 "up_loose", "eastmoney_macro", "狭义货币同比，反映企业活期资金活跃度代理"),
-        _metric("cn_m2", "中国 M2 同比", "cn", "money", _macro_latest("cn_m2"),
+        _metric("cn_m2", "中国 M2 同比", "cn", "money", _macro_latest("cn_m2", as_of),
                 "up_loose", "eastmoney_macro", "广义货币同比，反映货币环境代理"),
-        _metric("cn_m2_m1_gap", "中国 M2-M1 剪刀差", "cn", "money", _macro_latest("cn_m2_m1_gap"),
+        _metric("cn_m2_m1_gap", "中国 M2-M1 剪刀差", "cn", "money", _macro_latest("cn_m2_m1_gap", as_of),
                 "up_tight", "eastmoney_macro", "剪刀差扩大通常表示资金活化不足，属代理观察"),
         _metric("cn_equity_volume", "沪深300ETF 成交量变化", "cn", "volume",
-                _volume_change("eq_cn_300", period), "up_active", "sina_cn",
+                _volume_change("eq_cn_300", period, as_of), "up_active", "sina_cn",
                 "成交活跃度代理，不等于资金净流入"),
         _metric("cn_10y", "中国10年期国债收益率变化", "cn", "yield",
-                _price_or_yield_change("y_cn_10", period, "yield"), "up_tight", "eastmoney_dc",
+                _price_or_yield_change("y_cn_10", period, "yield", as_of), "up_tight", "eastmoney_dc",
                 "收益率上行视为利率环境偏紧"),
         _metric("usdcnh", "美元/离岸人民币变化", "cn", "fx",
-                _price_or_yield_change("fx_usdcnh", period, "price"), "up_tight", "sina_fx",
+                _price_or_yield_change("fx_usdcnh", period, "price", as_of), "up_tight", "sina_fx",
                 "美元兑人民币上行视为外部流动性压力代理"),
     ]
     us_metrics = [
         _metric("us_10y", "美国10年期国债收益率变化", "us", "yield",
-                _price_or_yield_change("y_us_10", period, "yield"), "up_tight", "eastmoney_dc",
+                _price_or_yield_change("y_us_10", period, "yield", as_of), "up_tight", "eastmoney_dc",
                 "收益率上行视为美元利率环境偏紧"),
-        _metric("us_10y2y", "美债10Y-2Y期限利差", "us", "spread", _macro_latest("us_10y2y"),
+        _metric("us_10y2y", "美债10Y-2Y期限利差", "us", "spread", _macro_latest("us_10y2y", as_of),
                 "up_loose", "eastmoney_dc", "曲线走陡的常见解读需结合增长与通胀，此处仅作流动性环境辅助"),
         _metric("dxy", "美元指数变化", "us", "fx",
-                _price_or_yield_change("fx_dxy", period, "price"), "up_tight", "eastmoney",
+                _price_or_yield_change("fx_dxy", period, "price", as_of), "up_tight", "eastmoney",
                 "美元走强常对应全球美元流动性偏紧，需结合利率解释"),
-        _metric("spy_volume", "SPY 成交量变化", "us", "volume",
-                _volume_change("eq_us_spy", period), "up_active", "sina_us",
+        _metric("spy_volume", "美国标普500ETF成交量变化", "us", "volume",
+                _volume_change("eq_us_spy", period, as_of), "up_active", "sina_us",
                 "美国权益交易活跃度代理，不等于资金净流入"),
-        _metric("hyg_volume", "HYG 成交量变化", "us", "volume",
-                _volume_change("cr_us_hyg", period), "up_active", "sina_us",
-                "高收益债交易活跃度代理"),
-        _metric("lqd_volume", "LQD 成交量变化", "us", "volume",
-                _volume_change("cr_us_lqd", period), "up_active", "sina_us",
+        _metric("hyg_volume", "美国高收益债ETF成交量变化", "us", "volume",
+                _volume_change("cr_us_hyg", period, as_of), "up_active", "sina_us",
+                "美国高收益债交易活跃度代理"),
+        _metric("lqd_volume", "美国投资级债ETF成交量变化", "us", "volume",
+                _volume_change("cr_us_lqd", period, as_of), "up_active", "sina_us",
                 "投资级债交易活跃度代理"),
     ]
     gl_metrics = [
         _metric("dxy_global", "美元指数变化", "global", "fx",
-                _price_or_yield_change("fx_dxy", period, "price"), "up_tight", "eastmoney",
+                _price_or_yield_change("fx_dxy", period, "price", as_of), "up_tight", "eastmoney",
                 "全球美元流动性代理"),
-        _metric("acwi_volume", "全球股市ETF(ACWI)成交量变化", "global", "volume",
-                _volume_change("eq_gl_acwi", period), "up_active", "sina_us",
-                "全球风险资产交易活跃度代理"),
+        _metric("acwi_volume", "全球股票ETF成交量变化", "global", "volume",
+                _volume_change("eq_gl_acwi", period, as_of), "up_active", "sina_us",
+                "全球风险资产交易活跃度代理（对应全球宽基股票ETF）"),
         _metric("gold_volume", "纽约黄金期货成交量变化", "global", "volume",
-                _volume_change("cm_gold", period), "up_active", "sina_hf",
+                _volume_change("cm_gold", period, as_of), "up_active", "sina_hf",
                 "避险资产交易活跃度辅助观察"),
         _metric("us_10y_global", "美国10年期国债收益率变化", "global", "yield",
-                _price_or_yield_change("y_us_10", period, "yield"), "up_tight", "eastmoney_dc",
+                _price_or_yield_change("y_us_10", period, "yield", as_of), "up_tight", "eastmoney_dc",
                 "全球利率环境的主要定价锚之一"),
     ]
     scopes = []
@@ -190,14 +190,15 @@ def get_liquidity_radar(period: str = "1W") -> dict:
             "missing_metrics": [m["name"] for m in metrics if m["status"] == "unavailable"],
         })
         _ = visible
-    as_of = ""
+    latest_as = ""
     for s in scopes:
         for m in s["metrics"]:
-            if m.get("as_of") and m["as_of"] > as_of:
-                as_of = m["as_of"]
+            if m.get("as_of") and m["as_of"] > latest_as:
+                latest_as = m["as_of"]
     return {
         "period": period,
-        "as_of": as_of,
+        "as_of": latest_as,
+        "replay_as_of": as_of or None,
         "disclaimer": DISCLAIMER,
         "scopes": scopes,
         "method_version": "liquidity_proxy_v1",

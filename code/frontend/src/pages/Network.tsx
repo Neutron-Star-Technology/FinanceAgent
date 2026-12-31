@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { apiGet } from '../api/client'
+import ReplayBar from '../components/ReplayBar'
 import { useDataRefresh } from '../store/refresh'
 
 const QUICK = [
@@ -15,6 +16,12 @@ export default function Network() {
   const [sp, setSp] = useSearchParams()
   const center = sp.get('center') || 'theme:T03'
   const period = sp.get('period') || '1W'
+  const asOf = sp.get('as_of') || ''
+  const setAsOf = (v: string | null) => {
+    const next = new URLSearchParams(sp)
+    if (v) next.set('as_of', v); else next.delete('as_of')
+    setSp(next, { replace: true })
+  }
   const dataVersion = useDataRefresh((s) => s.version)
   const [entities, setEntities] = useState<any>({ themes: [], instruments: [], macros: [] })
   const [d, setD] = useState<any>(null)
@@ -29,11 +36,11 @@ export default function Network() {
   useEffect(() => {
     setLoading(true)
     setError(null)
-    apiGet(`/api/network/graph?center=${encodeURIComponent(center)}&period=${period}&limit=8`)
+    apiGet(`/api/network/graph?center=${encodeURIComponent(center)}&period=${period}&limit=8${asOf ? `&as_of=${encodeURIComponent(asOf)}` : ''}`)
       .then(setD)
       .catch((e: any) => { setError(e?.message || '加载关联失败'); setD(null) })
       .finally(() => setLoading(false))
-  }, [center, period, dataVersion])
+  }, [center, period, asOf, dataVersion])
 
   const options = useMemo(() => {
     const all = [...(entities.themes || []), ...(entities.instruments || [])]
@@ -54,6 +61,7 @@ export default function Network() {
 
   return (
     <div className="mx-auto max-w-[1100px] px-4 py-4">
+      <ReplayBar asOf={asOf || null} onChange={setAsOf} />
       <div className="card mb-3 p-4">
         <h1 className="text-lg font-extrabold text-slate-900">关联观察</h1>
         <p className="mt-1 text-xs leading-relaxed text-slate-500">
@@ -117,7 +125,7 @@ export default function Network() {
       )}
 
       <div className="text-[11px] text-slate-500">
-        需要看具体行情时，可回到 <Link to="/industry" className="text-blue-600 hover:underline">产业雷达</Link> 或 <Link to="/asset-radar" className="text-blue-600 hover:underline">资金流动性</Link>。
+        需要看具体行情时，可回到 <Link to="/industry" className="text-blue-600 hover:underline">产业雷达</Link> 或 <Link to="/fund-flows" className="text-blue-600 hover:underline">资金流动性</Link>。
       </div>
     </div>
   )

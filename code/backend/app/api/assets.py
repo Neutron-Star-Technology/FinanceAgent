@@ -27,11 +27,11 @@ def radar(period: str = "1W", level: str = "class", class_id: str | None = None,
 
 
 @router.get("/instruments/{instrument_id}")
-def instrument(instrument_id: str, period: str = "1W"):
-    data = v2_service.get_instrument_detail(instrument_id, period)
+def instrument(instrument_id: str, period: str = "1W", as_of: str | None = None):
+    data = v2_service.get_instrument_detail(instrument_id, period, as_of or None)
     if not data:
         raise HTTPException(status_code=404, detail="资产标的不存在")
-    return ok(data, metadata={"period": period})
+    return ok(data, metadata={"period": period, "as_of": as_of or None})
 
 
 @router.get("/admin")
