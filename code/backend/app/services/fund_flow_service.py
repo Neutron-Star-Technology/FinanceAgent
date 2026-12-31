@@ -22,7 +22,9 @@ from ..utils import now_iso
 
 PERIODS = ("1D", "1W", "1M", "3M", "6M", "1Y")
 ASSET_TYPES = ("股票", "债券", "商品", "货币")
-MATRIX_REGIONS = ("中国内地", "中国香港", "美国", "欧洲", "日本", "韩国", "中国台湾", "印度", "新兴市场")
+# 配置矩阵/流向分布仅展示有份额数据源的去向市场；海外市场拿不到公开份额数据，不列入矩阵（说明文字中标注待接入）
+MATRIX_REGIONS = ("中国内地", "中国香港")
+PENDING_REGIONS = ("美国", "欧洲", "日本", "韩国", "中国台湾", "印度", "新兴市场")
 REGION_WITH_DATA = ("中国内地", "中国香港")
 
 GRADE_META = {
@@ -792,8 +794,8 @@ def get_matrix(period: str = "1W", mode: str = "flow", as_of: str | None = None)
         ],
         "aum_period_end": latest_aum.get("m"),
         "grade_meta": GRADE_META,
-        "missing_note": ("缺失单元格显示“暂无可靠数据”或“待接入”，不显示为中性；"
-                         "海外市场暂无公开份额数据源，不以其他数据顶替。"),
+        "missing_note": ("缺失单元格显示“暂无可靠数据”，不显示为中性；海外市场（美国、欧洲、日本、韩国、中国台湾、印度、新兴市场）"
+                         "暂无公开份额数据源，本期不列入矩阵，待接入。"),
         "disclaimer": DISCLAIMER,
         "method_version": "fund_allocation_v1",
         "as_of": win.get("end"),
@@ -1180,7 +1182,7 @@ def get_data_quality() -> dict:
                      "shares_wan": share, "share_date": sdate, "share_days": n_share,
                      "flow_days": n_flow, "status": st, "status_label": st_label})
 
-    pending_regions = [r for r in MATRIX_REGIONS if r not in REGION_WITH_DATA]
+    pending_regions = list(PENDING_REGIONS)
     return {
         "sources": sources,
         "entities": ents,
